@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="NOCTURNE">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0D0B0A" stroke="#C8A45D" stroke-width="2" />
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#C8A45D" stroke-opacity="0.35" stroke-width="1" />
+  <text x="32" y="43" text-anchor="middle" fill="#F1E9DC" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="700">N</text>
+  <polygon points="50,10 54,14 50,18 46,14" fill="#A82E31" />
+</svg>

@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Artwork {
+  id                String           @id @default(cuid())
+  slug              String           @unique
+  catalogueCode     String           @unique
+  titleEs           String
+  titleEn           String
+  artist            String
+  artistNationality String
+  yearDisplay       String
+  yearSort          Int
+  century           String
+  movement          String
+  mood              String
+  mediumEs          String
+  mediumEn          String
+  dimensions        String
+  museum            String
+  originRegion      String
+  dominantColorHex  String
+  dominantColorKey  String
+  orientation       String           @default("portrait")
+  imagePath         String
+  sourceUrl         String
+  license           String           @default("CC0 1.0 Public Domain")
+  summaryEs         String
+  summaryEn         String
+  curatorialNoteEs  String
+  curatorialNoteEn  String
+  featured          Boolean          @default(false)
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  collectionItems   CollectionItem[]
+
+  @@index([movement])
+  @@index([century])
+  @@index([mood])
+  @@index([dominantColorKey])
+  @@index([yearSort])
+}
+
+model Exhibition {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  code           String        @unique
+  titleEs        String
+  titleEn        String
+  subtitleEs     String
+  subtitleEn     String
+  curatorEs      String
+  curatorEn      String
+  galleryHallEs  String
+  galleryHallEn  String
+  dateRangeEs    String
+  dateRangeEn    String
+  descriptionEs  String
+  descriptionEn  String
+  coverImagePath String
+  totalSeats     Int           @default(60)
+  reservedSeats  Int           @default(14)
+  status         String        @default("active")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  reservations   Reservation[]
+}
+
+model Reservation {
+  id           String     @id @default(cuid())
+  ticketCode   String     @unique
+  exhibitionId String
+  exhibition   Exhibition @relation(fields: [exhibitionId], references: [id], onDelete: Cascade)
+  visitorName  String
+  visitorEmail String
+  visitDate    String
+  timeSlot     String
+  guests       Int        @default(1)
+  locale       String     @default("es")
+  createdAt    DateTime   @default(now())
+
+  @@index([exhibitionId])
+  @@index([visitorEmail])
+}
+
+model CuratedCollection {
+  id            String           @id @default(cuid())
+  sessionToken  String
+  name          String
+  description   String?
+  accentColor   String           @default("#8F2222")
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  items         CollectionItem[]
+
+  @@index([sessionToken])
+}
+
+model CollectionItem {
+  id           String            @id @default(cuid())
+  collectionId String
+  artworkId    String
+  note         String?
+  addedAt      DateTime          @default(now())
+  collection   CuratedCollection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  artwork      Artwork           @relation(fields: [artworkId], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, artworkId])
+}
+
+model JournalEssay {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  issueNumber   String
+  titleEs       String
+  titleEn       String
+  excerptEs     String
+  excerptEn     String
+  bodyEs        String
+  bodyEn        String
+  categoryEs    String
+  categoryEn    String
+  readingTime   Int
+  publishedDate String
+  coverImage    String
+  createdAt     DateTime @default(now())
+}

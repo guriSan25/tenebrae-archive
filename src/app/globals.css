@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted: var(--muted);
+  --color-border: var(--border-color);
+
+  --color-crimson: var(--crimson);
+  --color-crimson-hover: var(--crimson-hover);
+  --color-crimson-soft: var(--crimson-soft);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+
+  --color-patina: var(--patina);
+  --color-patina-soft: var(--patina-soft);
+
+  --color-obsidian: #0d0b0a;
+  --color-parchment: #f3ece0;
+}
+
+/* =========================================================
+   LIGHT THEME — Modo Pergamino Clásico (Antique Manuscript)
+   ========================================================= */
+:root {
+  --bg: #f3ece0;
+  --fg: #181412;
+  --surface: #faf6ee;
+  --surface-elevated: #efe6d5;
+  --muted: #5c5147;
+  --border-color: #d8ccb8;
+
+  --crimson: #7f1f22;
+  --crimson-hover: #9e2a2d;
+  --crimson-soft: rgba(127, 31, 34, 0.11);
+
+  --gold: #946f32;
+  --gold-soft: rgba(148, 111, 50, 0.13);
+
+  --patina: #3a5244;
+  --patina-soft: rgba(58, 82, 68, 0.12);
+
+  --grain-opacity: 0.045;
+  color-scheme: light;
+}
+
+/* =========================================================
+   DARK THEME (DEFAULT) — Chiaroscuro Nocturno (Gothic Fine Art)
+   ========================================================= */
+.dark {
+  --bg: #0d0b0a;
+  --fg: #f1e9dc;
+  --surface: #161311;
+  --surface-elevated: #201b18;
+  --muted: #a69887;
+  --border-color: #2f2823;
+
+  --crimson: #a82e31;
+  --crimson-hover: #c53b3f;
+  --crimson-soft: rgba(168, 46, 49, 0.2);
+
+  --gold: #c8a45d;
+  --gold-soft: rgba(200, 164, 93, 0.16);
+
+  --patina: #6d8f7b;
+  --patina-soft: rgba(109, 143, 123, 0.16);
+
+  --grain-opacity: 0.055;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Subtle fine-art paper & linen grain overlay */
+.bg-parchment-grain {
+  background-image:
+    radial-gradient(rgba(200, 164, 93, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(168, 46, 49, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px, 64px 64px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Museum double hairline frame helper */
+.museum-frame {
+  box-shadow:
+    inset 0 0 0 1px var(--border-color),
+    0 24px 60px -22px rgba(0, 0, 0, 0.55);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@keyframes skeletonShimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(200, 164, 93, 0.14),
+      transparent);
+  animation: skeletonShimmer 1.6s infinite;
+}
