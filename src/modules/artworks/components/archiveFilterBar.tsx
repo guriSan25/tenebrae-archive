@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
+import { RotateCcw, Search } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import type { ArtworkFacets, ArtworkSort } from "../model/artworkTypes";
@@ -40,12 +40,12 @@ export function ArchiveFilterBar({
   } = useArtworksFilterStore();
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-5 shadow-xs">
-      {/* Row 1: Search + Selectors */}
-      <div className="grid gap-3 md:grid-cols-12">
+    <div className="border-y border-border py-5">
+      {/* Row 1: Hairline Architectural Inputs */}
+      <div className="grid gap-4 md:grid-cols-12">
         <div className="relative md:col-span-5">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
             aria-hidden="true"
           />
           <input
@@ -54,7 +54,7 @@ export function ArchiveFilterBar({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={dict.searchPlaceholder}
             aria-label={dict.searchPlaceholder}
-            className="h-11 w-full rounded-xl border border-border bg-background pl-10 pr-4 text-sm text-foreground placeholder:text-muted focus:border-gold focus:outline-none"
+            className="h-10 w-full border-b border-border bg-transparent pl-7 pr-2 text-sm text-foreground placeholder:text-muted focus:border-gold focus:outline-none"
           />
         </div>
 
@@ -63,7 +63,7 @@ export function ArchiveFilterBar({
             value={movement}
             onChange={(e) => setMovement(e.target.value)}
             aria-label={dict.movementLabel}
-            className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-gold focus:outline-none"
+            className="h-10 w-full border-b border-border bg-background px-1 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
           >
             <option value="all">{dict.allMovements}</option>
             {facets.movements.map((mov) => (
@@ -79,7 +79,7 @@ export function ArchiveFilterBar({
             value={century}
             onChange={(e) => setCentury(e.target.value)}
             aria-label={dict.dateLabel}
-            className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-gold focus:outline-none"
+            className="h-10 w-full border-b border-border bg-background px-1 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
           >
             <option value="all">{dict.allCenturies}</option>
             {facets.centuries.map((c) => (
@@ -95,7 +95,7 @@ export function ArchiveFilterBar({
             value={sort}
             onChange={(e) => setSort(e.target.value as ArtworkSort)}
             aria-label={dict.sortLabel}
-            className="h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-gold focus:outline-none"
+            className="h-10 w-full border-b border-border bg-background px-1 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
           >
             <option value="featured">{dict.sortOptions.featured}</option>
             <option value="oldest">{dict.sortOptions.oldest}</option>
@@ -105,20 +105,16 @@ export function ArchiveFilterBar({
         </div>
       </div>
 
-      {/* Row 2: Atmospheric Mood Pills + Dominant Pigment Swatches */}
-      <div className="mt-4 flex flex-col justify-between gap-4 border-t border-border pt-4 lg:flex-row lg:items-center">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <SlidersHorizontal
-            className="mr-1 h-3.5 w-3.5 text-gold"
-            aria-hidden="true"
-          />
+      {/* Row 2: Minimal Atmosphere Tabs + Pigment Swatches */}
+      <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="flex flex-wrap items-center gap-4">
           <button
             type="button"
             onClick={() => setMood("all")}
-            className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
+            className={`cursor-pointer border-b pb-0.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
               mood === "all"
-                ? "bg-crimson text-[#faf6ee]"
-                : "border border-border bg-background text-muted hover:border-gold hover:text-foreground"
+                ? "border-crimson text-foreground"
+                : "border-transparent text-muted hover:text-foreground"
             }`}
           >
             {dict.allMoods}
@@ -128,10 +124,10 @@ export function ArchiveFilterBar({
               key={m}
               type="button"
               onClick={() => setMood(m)}
-              className={`rounded-full px-3 py-1 font-mono text-[11px] font-semibold transition-colors ${
+              className={`cursor-pointer border-b pb-0.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
                 mood === m
-                  ? "bg-crimson text-[#faf6ee]"
-                  : "border border-border bg-background text-muted hover:border-gold hover:text-foreground"
+                  ? "border-crimson text-foreground"
+                  : "border-transparent text-muted hover:text-foreground"
               }`}
             >
               {dict.moods[m] ?? m}
@@ -139,20 +135,8 @@ export function ArchiveFilterBar({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Pigment Swatches */}
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setColor("all")}
-              className={`rounded-full px-2.5 py-1 font-mono text-[10px] transition-colors ${
-                color === "all"
-                  ? "border border-gold bg-gold-soft text-gold"
-                  : "border border-border text-muted hover:text-foreground"
-              }`}
-            >
-              {dict.allColors}
-            </button>
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="flex items-center gap-2">
             {facets.colors.map((swatch) => {
               const active = color === swatch.key;
               return (
@@ -163,7 +147,7 @@ export function ArchiveFilterBar({
                   title={dict.colors[swatch.key] ?? swatch.key}
                   aria-label={dict.colors[swatch.key] ?? swatch.key}
                   style={{ backgroundColor: swatch.hex }}
-                  className={`h-6 w-6 rounded-full border transition-transform ${
+                  className={`h-4 w-4 cursor-pointer rounded-full border transition-transform ${
                     active
                       ? "scale-125 border-foreground ring-2 ring-gold"
                       : "border-white/25 hover:scale-110"
@@ -173,7 +157,7 @@ export function ArchiveFilterBar({
             })}
           </div>
 
-          <span className="font-mono text-xs text-muted">
+          <span className="font-mono text-[11px] tracking-wider text-muted">
             <strong className="text-foreground">{totalResults}</strong>{" "}
             {totalResults === 1 ? dict.resultsSingular : dict.resultsPlural}
           </span>
@@ -182,7 +166,7 @@ export function ArchiveFilterBar({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-crimson hover:underline"
+              className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-crimson hover:underline"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>{dict.resetFilters}</span>

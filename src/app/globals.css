@@ -3,6 +3,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --font-gothic: var(--font-gothic), "UnifrakturMaguntia", Georgia, serif;
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
@@ -24,57 +25,55 @@
   --color-patina: var(--patina);
   --color-patina-soft: var(--patina-soft);
 
-  --color-obsidian: #0d0b0a;
-  --color-parchment: #f3ece0;
+  --color-obsidian: #050505;
+  --color-parchment: #f2ece1;
 }
 
 /* =========================================================
-   LIGHT THEME — Modo Pergamino Clásico (Antique Manuscript)
+   LIGHT THEME — Modo Pergamino Clásico (Editorial Manuscript)
    ========================================================= */
 :root {
-  --bg: #f3ece0;
-  --fg: #181412;
-  --surface: #faf6ee;
-  --surface-elevated: #efe6d5;
-  --muted: #5c5147;
-  --border-color: #d8ccb8;
+  --bg: #f2ece1;
+  --fg: #141110;
+  --surface: #f9f5ec;
+  --surface-elevated: #eae1d1;
+  --muted: #5a5047;
+  --border-color: #d6cab5;
 
-  --crimson: #7f1f22;
-  --crimson-hover: #9e2a2d;
-  --crimson-soft: rgba(127, 31, 34, 0.11);
+  --crimson: #7e1c20;
+  --crimson-hover: #9c2529;
+  --crimson-soft: rgba(126, 28, 32, 0.1);
 
-  --gold: #946f32;
-  --gold-soft: rgba(148, 111, 50, 0.13);
+  --gold: #916c30;
+  --gold-soft: rgba(145, 108, 48, 0.12);
 
-  --patina: #3a5244;
-  --patina-soft: rgba(58, 82, 68, 0.12);
+  --patina: #385042;
+  --patina-soft: rgba(56, 80, 66, 0.12);
 
-  --grain-opacity: 0.045;
   color-scheme: light;
 }
 
 /* =========================================================
-   DARK THEME (DEFAULT) — Chiaroscuro Nocturno (Gothic Fine Art)
+   DARK THEME (DEFAULT) — Pitch-Black Gothic Editorial (#050505)
    ========================================================= */
 .dark {
-  --bg: #0d0b0a;
-  --fg: #f1e9dc;
-  --surface: #161311;
-  --surface-elevated: #201b18;
-  --muted: #a69887;
-  --border-color: #2f2823;
+  --bg: #050505;
+  --fg: #f3ede4;
+  --surface: #0b0a0a;
+  --surface-elevated: #141211;
+  --muted: #8e857a;
+  --border-color: #1f1c19;
 
-  --crimson: #a82e31;
-  --crimson-hover: #c53b3f;
-  --crimson-soft: rgba(168, 46, 49, 0.2);
+  --crimson: #9e2428;
+  --crimson-hover: #be3136;
+  --crimson-soft: rgba(158, 36, 40, 0.22);
 
-  --gold: #c8a45d;
-  --gold-soft: rgba(200, 164, 93, 0.16);
+  --gold: #c9a55c;
+  --gold-soft: rgba(201, 165, 92, 0.14);
 
-  --patina: #6d8f7b;
-  --patina-soft: rgba(109, 143, 123, 0.16);
+  --patina: #6c8d7a;
+  --patina-soft: rgba(108, 141, 122, 0.14);
 
-  --grain-opacity: 0.055;
   color-scheme: dark;
 }
 
@@ -91,25 +90,55 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle fine-art paper & linen grain overlay */
+/* Subtle analog film grain + archival atmosphere */
 .bg-parchment-grain {
   background-image:
-    radial-gradient(rgba(200, 164, 93, 0.09) 1px, transparent 1px),
-    radial-gradient(rgba(168, 46, 49, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px, 64px 64px;
-  background-position: 0 0, 16px 16px;
+    radial-gradient(rgba(201, 165, 92, 0.065) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px, 72px 72px;
+  background-position: 0 0, 18px 18px;
 }
 
-/* Museum double hairline frame helper */
+/* Seamless statue edge dissolve onto pitch-black obsidian */
+.statue-mask-vertical {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.98) 0%,
+    rgba(0, 0, 0, 1) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.98) 0%,
+    rgba(0, 0, 0, 1) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.statue-mask-radial {
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 80% at 50% 48%,
+    rgba(0, 0, 0, 1) 48%,
+    rgba(0, 0, 0, 0.55) 75%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 74% 80% at 50% 48%,
+    rgba(0, 0, 0, 1) 48%,
+    rgba(0, 0, 0, 0.55) 75%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
 .museum-frame {
   box-shadow:
     inset 0 0 0 1px var(--border-color),
-    0 24px 60px -22px rgba(0, 0, 0, 0.55);
+    0 32px 70px -28px rgba(0, 0, 0, 0.78);
 }
 
 *:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline: 1.5px solid var(--gold);
+  outline-offset: 3px;
 }
 
 @keyframes skeletonShimmer {
@@ -123,9 +152,27 @@ body {
   position: absolute;
   inset: 0;
   transform: translateX(-100%);
-  background: linear-gradient(90deg,
-      transparent,
-      rgba(200, 164, 93, 0.14),
-      transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 165, 92, 0.12),
+    transparent
+  );
   animation: skeletonShimmer 1.6s infinite;
+}
+
+@keyframes slowMistDrift {
+  0%,
+  100% {
+    transform: translateX(-3%) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translateX(3%) scale(1.06);
+    opacity: 0.52;
+  }
+}
+
+.animate-mist {
+  animation: slowMistDrift 11s ease-in-out infinite;
 }

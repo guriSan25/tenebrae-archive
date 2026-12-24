@@ -3,11 +3,19 @@ import {
   Cormorant_Garamond,
   JetBrains_Mono,
   Plus_Jakarta_Sans,
+  UnifrakturMaguntia,
 } from "next/font/google";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/shared/components/themeProvider";
 import { ToastViewport } from "@/shared/components/toastViewport";
 import "./globals.css";
+
+const gothic = UnifrakturMaguntia({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-gothic",
+  display: "swap",
+});
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -40,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Bilingual vintage curatorial gallery and archive dedicated to gothic painting, chiaroscuro, and symbolism in CC0 Public Domain.",
+    "Bilingual vintage curatorial gallery and archive dedicated to gothic painting, chiaroscuro, and dark surrealism.",
   robots: { index: true, follow: true },
 };
 
@@ -49,9 +57,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${gothic.variable} ${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-crimson selection:text-[#faf6ee]">
         <ThemeProvider>
           {children}
           <ToastViewport />

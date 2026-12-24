@@ -70,21 +70,30 @@ export function MastersLineageView({
     era === "all" ? masters : masters.filter((m) => m.era === era);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-      <MotionReveal className="max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+    <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
+      <MotionReveal className="relative overflow-hidden border-b border-border pb-12 pt-4">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none font-gothic text-[20vw] leading-[0.8] text-foreground/[0.04] sm:text-[13vw] lg:text-[10rem] absolute -top-4 right-0"
+        >
+          {locale === "es" ? "Maestros" : "Masters"}
+        </span>
+        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-gold">
+          NOCTURNE · {locale === "es" ? "GENEALOGÍA DE LA SOMBRA" : "LINEAGE OF SHADOW"}
+        </p>
+        <h1 className="relative mt-4 font-display text-4xl font-light tracking-tight text-foreground sm:text-6xl">
           {t.title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="relative mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           {t.subtitle}
         </p>
       </MotionReveal>
 
-      {/* Era Filter Pills */}
+      {/* Architectural Era Filter Tabs */}
       <div
         role="tablist"
         aria-label={t.title}
-        className="mt-8 flex flex-wrap items-center gap-2 border-b border-border pb-5"
+        className="flex flex-wrap items-center gap-6 border-b border-border py-5"
       >
         {eraOrder.map((key) => {
           const active = era === key;
@@ -95,20 +104,26 @@ export function MastersLineageView({
               role="tab"
               aria-selected={active}
               onClick={() => setEra(key)}
-              className={`cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+              className={`relative cursor-pointer pb-1.5 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors ${
                 active
-                  ? "bg-crimson text-[#faf6ee] shadow-sm"
-                  : "border border-border bg-surface text-muted hover:border-gold hover:text-foreground"
+                  ? "text-foreground"
+                  : "text-muted hover:text-foreground"
               }`}
             >
               {t.eras[key]}
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[1.5px] bg-crimson"
+                />
+              )}
             </button>
           );
         })}
       </div>
 
-      {/* Lineage Cards Grid */}
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
+      {/* Lineage Architectural Grid */}
+      <div className="mt-12 grid gap-10 md:grid-cols-2">
         {visibleMasters.map((master, idx) => (
           <motion.article
             key={master.slug}
@@ -120,43 +135,43 @@ export function MastersLineageView({
               delay: Math.min(idx * 0.06, 0.24),
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-[border-color,box-shadow] duration-300 hover:border-gold/60 hover:shadow-2xl"
+            className="group relative flex flex-col overflow-hidden border border-border bg-surface/35 transition-colors duration-500 hover:border-gold/55"
           >
             <span
               aria-hidden="true"
               style={{ backgroundColor: master.accentHex }}
-              className="absolute inset-x-0 top-0 h-1"
+              className="absolute inset-x-0 top-0 h-[2px]"
             />
 
             {/* Visual Header: CC0 Artwork Preview OR Typographic Memorial Plaque for Copyrighted Artists */}
             {master.previewImagePath ? (
-              <div className="relative h-52 w-full overflow-hidden bg-[#0b0908]">
+              <div className="relative h-60 w-full overflow-hidden bg-[#050505]">
                 <Image
                   src={master.previewImagePath}
                   alt={master.name}
                   fill
                   unoptimized
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className="object-cover grayscale-[45%] transition-all duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-[#050505]/25 to-transparent"
                 />
                 <div className="absolute left-4 top-4">
                   <EditorialBadge variant="patina">{t.cc0Tag}</EditorialBadge>
                 </div>
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between font-mono text-[11px] text-parchment">
+                <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[#f3ede4]/85">
                   <span>{master.country}</span>
                   <span className="text-gold">{master.lifespan}</span>
                 </div>
               </div>
             ) : (
-              <div className="relative flex h-52 flex-col justify-between overflow-hidden bg-parchment-grain bg-[#120e0d] p-6 text-parchment">
+              <div className="relative flex h-60 flex-col justify-between overflow-hidden bg-[#090808] p-6 text-[#f3ede4]">
                 <div
                   aria-hidden="true"
                   style={{
-                    background: `radial-gradient(circle at 82% 24%, ${master.accentHex}44, transparent 58%)`,
+                    background: `radial-gradient(circle at 82% 24%, ${master.accentHex}38, transparent 58%)`,
                   }}
                   className="pointer-events-none absolute inset-0"
                 />
@@ -165,47 +180,47 @@ export function MastersLineageView({
                     <Lock className="h-3 w-3" aria-hidden="true" />
                     <span>{t.protectedTag}</span>
                   </EditorialBadge>
-                  <span className="font-mono text-[11px] text-gold">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-gold">
                     {master.lifespan}
                   </span>
                 </div>
 
                 <div className="relative">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/90">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold/90">
                     {master.country}
                   </p>
-                  <p className="mt-1.5 font-display text-2xl italic leading-snug text-parchment/95">
+                  <p className="mt-2 font-display text-2xl italic leading-snug text-[#f3ede4]/95">
                     {master.epithet}
                   </p>
                 </div>
               </div>
             )}
 
-            <div className="flex flex-1 flex-col justify-between p-6">
+            <div className="flex flex-1 flex-col justify-between p-7">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
                   {master.movementLabel}
                 </p>
-                <h2 className="mt-1.5 font-display text-3xl font-semibold text-foreground">
+                <h2 className="mt-2 font-display text-3xl font-light text-foreground">
                   {master.name}
                 </h2>
                 <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
                   {master.biography}
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-foreground/85">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-3 py-1">
+                <div className="mt-5 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/80">
+                  <span className="inline-flex items-center gap-1.5 border border-border px-3 py-1">
                     <Sparkles className="h-3 w-3 text-gold" aria-hidden="true" />
                     {master.iconicWorks.length} {t.worksCount}
                   </span>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
                 <button
                   type="button"
                   onClick={() => openMaster(master)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs font-semibold text-gold transition-colors hover:text-crimson"
+                  className="inline-flex cursor-pointer items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-gold transition-colors hover:text-crimson"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t.openDossier}</span>
@@ -215,7 +230,7 @@ export function MastersLineageView({
                   href={master.officialSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-[11px] text-muted transition-colors hover:text-foreground"
+                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted transition-colors hover:text-foreground"
                 >
                   <span>{locale === "es" ? "Fuente oficial" : "Official source"}</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />

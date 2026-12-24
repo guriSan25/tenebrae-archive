@@ -20,9 +20,9 @@ const variantMap: Record<ButtonVariant, string> = {
 };
 
 const sizeMap: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-xs",
-  md: "h-10 px-5 text-sm",
-  lg: "h-12 px-6 text-sm",
+  sm: "h-9 px-4 text-[11px] uppercase tracking-[0.16em] font-mono",
+  md: "h-10 px-5 text-[11px] uppercase tracking-[0.18em] font-mono",
+  lg: "h-12 px-7 text-xs uppercase tracking-[0.2em] font-mono",
 };
 
 export function EditorialButton({
@@ -35,7 +35,7 @@ export function EditorialButton({
     <button
       {...props}
       className={cn(
-        "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex cursor-pointer items-center justify-center gap-2 font-medium transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
         variantMap[variant],
         sizeMap[size],
         className,

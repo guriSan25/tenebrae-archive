@@ -1,175 +1,164 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Compass, Ticket } from "lucide-react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
-import type { ArtworkDto } from "@/modules/artworks/model/artworkTypes";
-import { EditorialButton } from "@/shared/components/editorialButton";
 
 interface HeroGalleryShowcaseProps {
   locale: Locale;
   dict: Dictionary["home"];
-  heroWorks: ArtworkDto[];
 }
 
 export function HeroGalleryShowcase({
   locale,
   dict,
-  heroWorks,
 }: HeroGalleryShowcaseProps) {
   const prefersReducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const works = heroWorks.slice(0, 3);
-  const current = works[activeIndex] ?? heroWorks[0];
+  const stageRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start start", "end start"],
+  });
+
+  const statueY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const statueScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const gothicWordY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const gothicWordOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.2]);
+
+  const isEs = locale === "es";
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-parchment-grain">
+    <section
+      ref={stageRef}
+      className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden border-b border-border bg-background"
+    >
+      {/* Subtle atmospheric mist + chiaroscuro top rim light */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold/15 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 left-1/4 h-80 w-80 rounded-full bg-crimson/15 blur-3xl"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute left-1/2 top-[-12%] h-[420px] w-[620px] -translate-x-1/2 rounded-full bg-gold/10 blur-[130px] dark:bg-white/[0.06]" />
+        <div className="animate-mist absolute -bottom-24 left-1/2 h-[260px] w-[960px] -translate-x-1/2 rounded-full bg-gradient-to-t from-foreground/[0.09] via-gold/[0.04] to-transparent blur-3xl dark:from-white/[0.08]" />
+      </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Editorial Typographic Stage */}
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-              <span
-                aria-hidden="true"
-                className="inline-block h-1.5 w-1.5 rotate-45 bg-crimson"
-              />
-              <span>{dict.heroEdition}</span>
-            </p>
+      {/* Top Subtle Editorial Coordinate Strip */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-5 pt-7 font-mono text-[10px] uppercase tracking-[0.26em] text-muted sm:px-8 lg:px-10">
+        <span>{dict.heroEdition}</span>
+        <span className="hidden sm:inline">
+          {isEs ? "COLECCIÓN GLOBAL · XXVI OBRAS" : "GLOBAL COLLECTION · XXVI WORKS"}
+        </span>
+      </div>
 
-            <h1 className="mt-5 font-display text-5xl font-semibold leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-[4.4rem]">
-              {dict.heroTitleLine1}
-              <span className="mt-1 block italic text-gold">
-                {dict.heroTitleLine2}
-              </span>
-            </h1>
+      {/* CENTER STAGE: Monumental Gothic Blackletter Backdrop + Transparent PNG Angel Sculpture */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 py-6">
+        {/* Giant Gothic Blackletter Wordmark BEHIND the transparent PNG sculpture */}
+        <motion.div
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { y: gothicWordY, opacity: gothicWordOpacity }
+          }
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex select-none items-center justify-center"
+        >
+          <span className="font-gothic text-[clamp(5.2rem,19.5vw,17.5rem)] leading-none tracking-tight text-foreground/[0.11] dark:text-white/[0.12]">
+            Nocturne
+          </span>
+        </motion.div>
 
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              {dict.heroDescription}
-            </p>
+        {/* Transparent PNG Winged Gothic Angel Cutout */}
+        <motion.div
+          initial={
+            prefersReducedMotion
+              ? false
+              : { opacity: 0, y: 28, scale: 0.96 }
+          }
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { y: statueY, scale: statueScale }
+          }
+          className="relative z-10 h-[56vh] min-h-[380px] max-h-[640px] w-full max-w-[520px]"
+        >
+          <Image
+            src="/images/sculptures/angel-hero.png"
+            alt="Nocturne Gothic Winged Sculpture"
+            fill
+            unoptimized
+            priority
+            sizes="(max-width: 768px) 92vw, 520px"
+            className="statue-mask-vertical object-contain drop-shadow-[0_24px_55px_rgba(0,0,0,0.85)]"
+          />
+        </motion.div>
+      </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link href={`/${locale}/archive`}>
-                <EditorialButton size="lg">
-                  <Compass className="h-4 w-4" aria-hidden="true" />
-                  <span>{dict.exploreArchive}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </EditorialButton>
-              </Link>
-              <Link href={`/${locale}/exhibitions`}>
-                <EditorialButton variant="outline" size="lg">
-                  <Ticket className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span>{dict.bookExhibition}</span>
-                </EditorialButton>
-              </Link>
-            </div>
+      {/* BOTTOM ASYMMETRIC EDITORIAL BAR (Matches Video Composition) */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-6 px-5 pb-9 sm:flex-row sm:items-end sm:px-8 lg:px-10">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-md"
+        >
+          <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
+            {isEs ? "Arte nacido de la penumbra" : "Art Born from Darkness"}
+          </p>
+          <h1 className="mt-2 font-display text-3xl font-medium leading-[1.08] tracking-tight text-foreground sm:text-4xl">
+            {dict.heroTitleLine1}{" "}
+            <span className="italic text-gold">{dict.heroTitleLine2}</span>
+          </h1>
+          <p className="mt-3 text-xs leading-relaxed text-muted sm:text-sm">
+            {isEs
+              ? "Claroscuro barroco, surrealismo oscuro y pintura gótica universal en un archivo digital sin ruido."
+              : "Baroque chiaroscuro, dark surrealism, and timeless gothic painting curated in quiet darkness."}
+          </p>
 
-            {/* Interactive Masterpiece Selector Dots */}
-            {works.length > 1 && (
-              <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-6">
-                {works.map((work, idx) => {
-                  const active = idx === activeIndex;
-                  return (
-                    <button
-                      key={work.slug}
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-all ${
-                        active
-                          ? "border-gold bg-gold-soft text-gold"
-                          : "border-border bg-surface/80 text-muted hover:border-gold/60 hover:text-foreground"
-                      }`}
-                    >
-                      0{idx + 1} · {work.artist.split(" ").slice(-1)[0]}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </motion.div>
-
-          {/* Right Ornate Museum Frame Stage */}
-          {current && (
-            <motion.div
-              initial={
-                prefersReducedMotion ? false : { opacity: 0, y: 22, scale: 0.98 }
-              }
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5"
+          <div className="mt-5 flex flex-wrap items-center gap-6">
+            <Link
+              href={`/${locale}/archive`}
+              className="group inline-flex items-center gap-2 border-b border-gold pb-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground transition-colors hover:border-crimson hover:text-gold"
             >
-              <div className="museum-frame relative mx-auto max-w-md overflow-hidden rounded-2xl border border-gold/40 bg-surface p-3.5">
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#0a0807]">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={current.slug}
-                      initial={
-                        prefersReducedMotion
-                          ? false
-                          : { opacity: 0, scale: 1.04 }
-                      }
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={
-                        prefersReducedMotion ? undefined : { opacity: 0, scale: 0.98 }
-                      }
-                      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative h-full w-full"
-                    >
-                      <Image
-                        src={current.imagePath}
-                        alt={`${current.title} — ${current.artist}`}
-                        fill
-                        unoptimized
-                        priority
-                        sizes="(max-width: 1024px) 100vw, 440px"
-                        className="object-cover"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
+              <span>{dict.exploreArchive}</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 text-gold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+            <Link
+              href={`/${locale}/masters`}
+              className="group inline-flex items-center gap-2 border-b border-border pb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-muted transition-colors hover:border-gold hover:text-foreground"
+            >
+              <span>{isEs ? "Maestros & Linaje" : "Masters & Lineage"}</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </motion.div>
 
-                {/* Museum Brass Placard */}
-                <Link
-                  href={`/${locale}/archive/${current.slug}`}
-                  className="group mt-3.5 flex items-center justify-between gap-3 rounded-xl border border-border bg-background/85 px-4 py-3 transition-colors hover:border-gold"
-                >
-                  <div className="min-w-0">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-gold">
-                      {current.catalogueCode} · {current.yearDisplay}
-                    </p>
-                    <p className="truncate font-display text-lg font-semibold text-foreground group-hover:text-gold">
-                      {current.title}
-                    </p>
-                    <p className="truncate text-xs text-muted">
-                      {current.artist}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </div>
+        <a
+          href="#sanctuary"
+          className="group hidden items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.28em] text-muted transition-colors hover:text-gold sm:inline-flex"
+        >
+          <span>{isEs ? "Descender" : "Scroll"}</span>
+          <ArrowDown
+            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-1"
+            aria-hidden="true"
+          />
+        </a>
       </div>
     </section>
   );

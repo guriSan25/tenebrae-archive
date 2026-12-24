@@ -41,7 +41,7 @@ export function PaginationControls({
           type="button"
           onClick={() => onPageChange(page - 1)}
           disabled={page <= 1}
-          className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-surface px-3.5 font-mono text-xs text-foreground transition-colors hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 items-center gap-1 border border-border bg-transparent px-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-35"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{prevLabel}</span>
@@ -55,10 +55,10 @@ export function PaginationControls({
               type="button"
               onClick={() => onPageChange(num)}
               aria-current={active ? "page" : undefined}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-xs font-semibold transition-all ${
+              className={`inline-flex h-9 w-9 items-center justify-center font-mono text-xs transition-all ${
                 active
-                  ? "border border-crimson bg-crimson text-[#faf6ee] shadow-sm"
-                  : "border border-border bg-surface text-muted hover:border-gold hover:text-foreground"
+                  ? "border border-crimson bg-crimson text-[#faf6ee]"
+                  : "border border-border bg-transparent text-muted hover:border-gold hover:text-foreground"
               }`}
             >
               {String(num).padStart(2, "0")}
@@ -70,7 +70,7 @@ export function PaginationControls({
           type="button"
           onClick={() => onPageChange(page + 1)}
           disabled={page >= totalPages}
-          className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-surface px-3.5 font-mono text-xs text-foreground transition-colors hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-9 items-center gap-1 border border-border bg-transparent px-3.5 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground transition-colors hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-35"
         >
           <span>{nextLabel}</span>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

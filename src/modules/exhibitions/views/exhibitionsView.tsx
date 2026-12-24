@@ -38,17 +38,26 @@ export function ExhibitionsView({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-      <MotionReveal className="max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+    <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
+      <MotionReveal className="relative overflow-hidden border-b border-border pb-12 pt-4">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none font-gothic text-[20vw] leading-[0.8] text-foreground/[0.04] sm:text-[13vw] lg:text-[10rem] absolute -top-4 right-0"
+        >
+          {locale === "es" ? "Salas" : "Halls"}
+        </span>
+        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-gold">
+          NOCTURNE · {locale === "es" ? "PROGRAMA CURATORIAL" : "CURATORIAL PROGRAM"}
+        </p>
+        <h1 className="relative mt-4 font-display text-4xl font-light tracking-tight text-foreground sm:text-6xl">
           {dict.title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="relative mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           {dict.subtitle}
         </p>
       </MotionReveal>
 
-      <div className="mt-10 grid gap-6 md:grid-cols-3">
+      <div className="mt-12 grid gap-10 md:grid-cols-2">
         {items.map((exhibition, idx) => (
           <MotionReveal key={exhibition.slug} delay={idx * 0.08}>
             <ExhibitionCard

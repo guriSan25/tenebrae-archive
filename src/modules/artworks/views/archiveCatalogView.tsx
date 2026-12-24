@@ -65,12 +65,21 @@ export function ArchiveCatalogView({
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+    <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
+      <header className="relative overflow-hidden border-b border-border pb-12 pt-4">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none select-none font-gothic text-[20vw] leading-[0.8] text-foreground/[0.04] sm:text-[13vw] lg:text-[10rem] absolute -top-4 right-0"
+        >
+          {locale === "es" ? "Archivo" : "Archive"}
+        </span>
+        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-gold">
+          NOCTURNE · {locale === "es" ? "CATÁLOGO PERMANENTE" : "PERMANENT CATALOGUE"}
+        </p>
+        <h1 className="relative mt-4 font-display text-4xl font-light tracking-tight text-foreground sm:text-6xl">
           {dict.title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+        <p className="relative mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
           {dict.subtitle}
         </p>
       </header>
@@ -87,7 +96,7 @@ export function ArchiveCatalogView({
       </div>
 
       {error && (
-        <div className="mt-6">
+        <div className="mt-8">
           <EditorialAlert variant="error" title={dict.errorTitle}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span>{dict.errorDescription}</span>
@@ -100,25 +109,25 @@ export function ArchiveCatalogView({
         </div>
       )}
 
-      <div className="mt-8">
+      <div className="mt-12">
         {loading ? (
           <ArchiveGridSkeleton count={6} />
         ) : items.length === 0 ? (
-          <div className="rounded-2xl border border-border bg-surface p-12 text-center">
-            <h2 className="font-display text-2xl font-semibold text-foreground">
+          <div className="border border-border bg-surface/40 p-14 text-center">
+            <h2 className="font-display text-3xl font-light text-foreground">
               {dict.emptyTitle}
             </h2>
-            <p className="mx-auto mt-2 max-w-md text-sm text-muted">
+            <p className="mx-auto mt-3 max-w-md text-sm text-muted">
               {dict.emptyDescription}
             </p>
-            <div className="mt-5">
+            <div className="mt-6">
               <EditorialButton variant="outline" onClick={resetFilters}>
                 {dict.resetFilters}
               </EditorialButton>
             </div>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((artwork, index) => (
               <ArtworkCard
                 key={artwork.slug}
