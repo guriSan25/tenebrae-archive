@@ -1,8 +1,8 @@
 {
-  "name": "nocturne-archive",
+  "name": "tenebrae-gallery",
   "version": "1.0.0",
   "private": true,
-  "description": "NOCTURNE — Global Curatorial Archive of Gothic, Chiaroscuro & Deep Classical Painting. Modular Monolith in Next.js 15, TypeScript, Zustand, Prisma & PostgreSQL.",
+  "description": "TENEBRAE — Bilingual Gothic & Chiaroscuro Digital Art Sanctuary built as a Feature-Based Modular Monolith in Next.js 15, TypeScript, Framer Motion, Zustand, Prisma & PostgreSQL.",
   "engines": {
     "node": ">=22.0.0"
   },

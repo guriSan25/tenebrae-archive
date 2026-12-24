@@ -4,10 +4,7 @@ import {
   seedExhibitions,
   type SeedExhibitionRecord,
 } from "../../../../prisma/seedData";
-import type {
-  ExhibitionDto,
-  IssuedTicketDto,
-} from "../model/exhibitionTypes";
+import type { ExhibitionDto, IssuedTicketDto } from "../model/exhibitionTypes";
 import type { ReservationInput } from "../model/reservationSchema";
 import { generateTicketCode } from "../utils/generateTicketCode";
 
@@ -32,7 +29,9 @@ function mapExhibition(row: RawExhibition, locale: Locale): ExhibitionDto {
   };
 }
 
-export async function listExhibitions(locale: Locale): Promise<ExhibitionDto[]> {
+export async function listExhibitions(
+  locale: Locale,
+): Promise<ExhibitionDto[]> {
   if (await isDatabaseReachable()) {
     try {
       const rows = await prisma.exhibition.findMany({
@@ -53,54 +52,54 @@ export async function createExhibitionReservation(
 ): Promise<IssuedTicketDto | null> {
   if (await isDatabaseReachable()) {
     try {
-    const dbExhibition = await prisma.exhibition.findUnique({
-      where: { slug: input.exhibitionSlug },
-    });
-
-    if (dbExhibition) {
-      const remaining = dbExhibition.totalSeats - dbExhibition.reservedSeats;
-      if (remaining < input.guests) {
-        throw new Error("INSUFFICIENT_SEATS");
-      }
-
-      const ticketCode = generateTicketCode(dbExhibition.code);
-      const created = await prisma.$transaction(async (tx) => {
-        await tx.exhibition.update({
-          where: { id: dbExhibition.id },
-          data: { reservedSeats: { increment: input.guests } },
-        });
-
-        return tx.reservation.create({
-          data: {
-            ticketCode,
-            exhibitionId: dbExhibition.id,
-            visitorName: input.visitorName,
-            visitorEmail: input.visitorEmail,
-            visitDate: input.visitDate,
-            timeSlot: input.timeSlot,
-            guests: input.guests,
-            locale: input.locale,
-          },
-        });
+      const dbExhibition = await prisma.exhibition.findUnique({
+        where: { slug: input.exhibitionSlug },
       });
 
-      return {
-        ticketCode: created.ticketCode,
-        exhibitionTitle:
-          input.locale === "es" ? dbExhibition.titleEs : dbExhibition.titleEn,
-        galleryHall:
-          input.locale === "es"
-            ? dbExhibition.galleryHallEs
-            : dbExhibition.galleryHallEn,
-        visitorName: created.visitorName,
-        visitorEmail: created.visitorEmail,
-        visitDate: created.visitDate,
-        timeSlot: created.timeSlot,
-        guests: created.guests,
-        issuedAt: created.createdAt.toISOString(),
-        storageSource: "postgresql",
-      };
-    }
+      if (dbExhibition) {
+        const remaining = dbExhibition.totalSeats - dbExhibition.reservedSeats;
+        if (remaining < input.guests) {
+          throw new Error("INSUFFICIENT_SEATS");
+        }
+
+        const ticketCode = generateTicketCode(dbExhibition.code);
+        const created = await prisma.$transaction(async (tx) => {
+          await tx.exhibition.update({
+            where: { id: dbExhibition.id },
+            data: { reservedSeats: { increment: input.guests } },
+          });
+
+          return tx.reservation.create({
+            data: {
+              ticketCode,
+              exhibitionId: dbExhibition.id,
+              visitorName: input.visitorName,
+              visitorEmail: input.visitorEmail,
+              visitDate: input.visitDate,
+              timeSlot: input.timeSlot,
+              guests: input.guests,
+              locale: input.locale,
+            },
+          });
+        });
+
+        return {
+          ticketCode: created.ticketCode,
+          exhibitionTitle:
+            input.locale === "es" ? dbExhibition.titleEs : dbExhibition.titleEn,
+          galleryHall:
+            input.locale === "es"
+              ? dbExhibition.galleryHallEs
+              : dbExhibition.galleryHallEn,
+          visitorName: created.visitorName,
+          visitorEmail: created.visitorEmail,
+          visitDate: created.visitDate,
+          timeSlot: created.timeSlot,
+          guests: created.guests,
+          issuedAt: created.createdAt.toISOString(),
+          storageSource: "postgresql",
+        };
+      }
     } catch (error) {
       if (error instanceof Error && error.message === "INSUFFICIENT_SEATS") {
         throw error;

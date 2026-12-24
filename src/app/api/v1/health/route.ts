@@ -5,7 +5,7 @@ export async function GET() {
   const databaseConnected = await isDatabaseReachable();
   return okResponse({
     status: "ok",
-    service: "nocturne-archive-api",
+    service: "tenebrae-gallery-api",
     version: "1.0.0",
     database: databaseConnected
       ? "postgresql:connected"

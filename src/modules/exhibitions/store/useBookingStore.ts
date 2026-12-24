@@ -1,10 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import type {
-  ExhibitionDto,
-  IssuedTicketDto,
-} from "../model/exhibitionTypes";
+import type { ExhibitionDto, IssuedTicketDto } from "../model/exhibitionTypes";
 
 interface BookingState {
   activeExhibition: ExhibitionDto | null;

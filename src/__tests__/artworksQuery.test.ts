@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { artworkQuerySchema, queryArtworks } from "@/modules/artworks";
 import {
+  artworkQuerySchema,
   buildArtworksQueryString,
   formatCenturyLabel,
-} from "@/modules/artworks/utils/artworkFormatters";
+  queryArtworks,
+} from "@/modules/artworks";
 
 describe("artworks module — query schema, pagination & filtering", () => {
   it("parses defaults and coerces numeric pagination params", () => {
