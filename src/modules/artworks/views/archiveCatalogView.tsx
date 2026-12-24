@@ -66,7 +66,7 @@ export function ArchiveCatalogView({
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
-      <header className="relative overflow-hidden border-b border-border pb-10 pt-2">
+      <header className="relative overflow-hidden pb-6 pt-2">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none font-gothic text-[15vw] leading-[0.85] tracking-[0.08em] text-foreground/[0.04] sm:text-[10vw] lg:text-[8rem] absolute -top-2 right-0"
@@ -81,7 +81,7 @@ export function ArchiveCatalogView({
         </p>
       </header>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <ArchiveFilterBar
           locale={locale}
           dict={dict}

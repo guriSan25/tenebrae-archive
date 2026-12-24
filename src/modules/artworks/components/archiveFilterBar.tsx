@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw, Search } from "lucide-react";
+import { ChevronDown, RotateCcw, Search } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import type { ArtworkFacets, ArtworkSort } from "../model/artworkTypes";
@@ -40,12 +40,13 @@ export function ArchiveFilterBar({
   } = useArtworksFilterStore();
 
   return (
-    <div className="border-y border-border py-5">
-      {/* Row 1: Hairline Architectural Inputs */}
-      <div className="grid gap-4 md:grid-cols-12">
-        <div className="relative md:col-span-5">
+    <div className="space-y-5">
+      {/* Unified Floating Editorial Bar — Zero Stacked Lines */}
+      <div className="grid items-center gap-3 bg-surface/80 p-3 sm:p-3.5 lg:grid-cols-12 lg:gap-0">
+        {/* Search Input */}
+        <div className="relative lg:col-span-5 lg:pr-4">
           <Search
-            className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
+            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gold/80"
             aria-hidden="true"
           />
           <input
@@ -54,67 +55,82 @@ export function ArchiveFilterBar({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={dict.searchPlaceholder}
             aria-label={dict.searchPlaceholder}
-            className="h-10 w-full border-b border-border bg-transparent pl-7 pr-2 text-sm text-foreground placeholder:text-muted focus:border-gold focus:outline-none"
+            className="h-10 w-full bg-transparent pl-9 pr-3 text-sm text-foreground placeholder:text-muted/75 focus:outline-none"
           />
         </div>
 
-        <div className="md:col-span-3">
-          <select
-            value={movement}
-            onChange={(e) => setMovement(e.target.value)}
-            aria-label={dict.movementLabel}
-            className="h-10 w-full border-b border-border bg-background px-1 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
-          >
-            <option value="all">{dict.allMovements}</option>
-            {facets.movements.map((mov) => (
-              <option key={mov} value={mov}>
-                {dict.movements[mov] ?? mov}
-              </option>
-            ))}
-          </select>
-        </div>
+        {/* Clean Borderless Custom-Chevron Selectors */}
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:col-span-7 lg:divide-x lg:divide-border/50">
+          <div className="relative lg:px-3">
+            <select
+              value={movement}
+              onChange={(e) => setMovement(e.target.value)}
+              aria-label={dict.movementLabel}
+              className="h-10 w-full cursor-pointer appearance-none bg-transparent pl-2.5 pr-7 font-mono text-[10.5px] uppercase tracking-[0.16em] text-foreground/90 transition-colors hover:text-gold focus:outline-none [&>option]:bg-background [&>option]:text-foreground"
+            >
+              <option value="all">{dict.allMovements}</option>
+              {facets.movements.map((mov) => (
+                <option key={mov} value={mov}>
+                  {dict.movements[mov] ?? mov}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted lg:right-4"
+              aria-hidden="true"
+            />
+          </div>
 
-        <div className="md:col-span-2">
-          <select
-            value={century}
-            onChange={(e) => setCentury(e.target.value)}
-            aria-label={dict.dateLabel}
-            className="h-10 w-full border-b border-border bg-background px-1 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
-          >
-            <option value="all">{dict.allCenturies}</option>
-            {facets.centuries.map((c) => (
-              <option key={c} value={c}>
-                {formatCenturyLabel(c, locale)}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div className="relative lg:px-3">
+            <select
+              value={century}
+              onChange={(e) => setCentury(e.target.value)}
+              aria-label={dict.dateLabel}
+              className="h-10 w-full cursor-pointer appearance-none bg-transparent pl-2.5 pr-7 font-mono text-[10.5px] uppercase tracking-[0.16em] text-foreground/90 transition-colors hover:text-gold focus:outline-none [&>option]:bg-background [&>option]:text-foreground"
+            >
+              <option value="all">{dict.allCenturies}</option>
+              {facets.centuries.map((c) => (
+                <option key={c} value={c}>
+                  {formatCenturyLabel(c, locale)}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted lg:right-4"
+              aria-hidden="true"
+            />
+          </div>
 
-        <div className="md:col-span-2">
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as ArtworkSort)}
-            aria-label={dict.sortLabel}
-            className="h-10 w-full border-b border-border bg-background px-1 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
-          >
-            <option value="featured">{dict.sortOptions.featured}</option>
-            <option value="oldest">{dict.sortOptions.oldest}</option>
-            <option value="newest">{dict.sortOptions.newest}</option>
-            <option value="title">{dict.sortOptions.title}</option>
-          </select>
+          <div className="relative lg:pl-3">
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as ArtworkSort)}
+              aria-label={dict.sortLabel}
+              className="h-10 w-full cursor-pointer appearance-none bg-transparent pl-2.5 pr-7 font-mono text-[10.5px] uppercase tracking-[0.16em] text-foreground/90 transition-colors hover:text-gold focus:outline-none [&>option]:bg-background [&>option]:text-foreground"
+            >
+              <option value="featured">{dict.sortOptions.featured}</option>
+              <option value="oldest">{dict.sortOptions.oldest}</option>
+              <option value="newest">{dict.sortOptions.newest}</option>
+              <option value="title">{dict.sortOptions.title}</option>
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted"
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </div>
 
-      {/* Row 2: Minimal Atmosphere Tabs + Pigment Swatches */}
-      <div className="mt-5 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-        <div className="flex flex-wrap items-center gap-4">
+      {/* Quiet Second Row: Tactile Atmosphere Chips + Pigment Jewels + Count */}
+      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setMood("all")}
-            className={`cursor-pointer border-b pb-0.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
+            className={`cursor-pointer px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
               mood === "all"
-                ? "border-crimson text-foreground"
-                : "border-transparent text-muted hover:text-foreground"
+                ? "bg-surface-elevated text-foreground"
+                : "text-muted hover:bg-surface/60 hover:text-foreground"
             }`}
           >
             {dict.allMoods}
@@ -124,10 +140,10 @@ export function ArchiveFilterBar({
               key={m}
               type="button"
               onClick={() => setMood(m)}
-              className={`cursor-pointer border-b pb-0.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors ${
+              className={`cursor-pointer px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
                 mood === m
-                  ? "border-crimson text-foreground"
-                  : "border-transparent text-muted hover:text-foreground"
+                  ? "bg-surface-elevated text-gold"
+                  : "text-muted hover:bg-surface/60 hover:text-foreground"
               }`}
             >
               {dict.moods[m] ?? m}
@@ -135,8 +151,9 @@ export function ArchiveFilterBar({
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-5">
+          {/* Pigment Swatches */}
+          <div className="flex items-center gap-2.5">
             {facets.colors.map((swatch) => {
               const active = color === swatch.key;
               return (
@@ -147,18 +164,20 @@ export function ArchiveFilterBar({
                   title={dict.colors[swatch.key] ?? swatch.key}
                   aria-label={dict.colors[swatch.key] ?? swatch.key}
                   style={{ backgroundColor: swatch.hex }}
-                  className={`h-4 w-4 cursor-pointer rounded-full border transition-transform ${
+                  className={`h-3.5 w-3.5 cursor-pointer rounded-full transition-all duration-300 ${
                     active
-                      ? "scale-125 border-foreground ring-2 ring-gold"
-                      : "border-white/25 hover:scale-110"
+                      ? "scale-125 ring-2 ring-gold ring-offset-2 ring-offset-background"
+                      : "opacity-75 ring-1 ring-white/20 hover:scale-115 hover:opacity-100"
                   }`}
                 />
               );
             })}
           </div>
 
-          <span className="font-mono text-[11px] tracking-wider text-muted">
-            <strong className="text-foreground">{totalResults}</strong>{" "}
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted">
+            <strong className="font-semibold text-foreground">
+              {totalResults}
+            </strong>{" "}
             {totalResults === 1 ? dict.resultsSingular : dict.resultsPlural}
           </span>
 
@@ -166,7 +185,7 @@ export function ArchiveFilterBar({
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] uppercase tracking-[0.18em] text-crimson hover:underline"
+              className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-gold transition-colors hover:text-foreground"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>{dict.resetFilters}</span>

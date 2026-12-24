@@ -66,7 +66,7 @@ export function MastersLineageView({
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
-      <MotionReveal className="relative overflow-hidden border-b border-border pb-10 pt-2">
+      <MotionReveal className="relative overflow-hidden pb-6 pt-2">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none font-gothic text-[15vw] leading-[0.85] tracking-[0.08em] text-foreground/[0.04] sm:text-[10vw] lg:text-[8rem] absolute -top-2 right-0"
@@ -81,11 +81,11 @@ export function MastersLineageView({
         </p>
       </MotionReveal>
 
-      {/* Quiet Era Filter Line */}
+      {/* Quiet Tactile Era Filter */}
       <div
         role="tablist"
         aria-label={t.title}
-        className="flex flex-wrap items-center gap-7 border-b border-border py-5"
+        className="mt-4 flex flex-wrap items-center gap-2"
       >
         {eraOrder.map((key) => {
           const active = era === key;
@@ -96,19 +96,13 @@ export function MastersLineageView({
               role="tab"
               aria-selected={active}
               onClick={() => setEra(key)}
-              className={`relative cursor-pointer pb-1.5 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors ${
+              className={`cursor-pointer px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.2em] transition-all duration-300 ${
                 active
-                  ? "text-foreground"
-                  : "text-muted hover:text-foreground"
+                  ? "bg-surface-elevated text-gold"
+                  : "text-muted hover:bg-surface/60 hover:text-foreground"
               }`}
             >
               {t.eras[key]}
-              {active && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gold"
-                />
-              )}
             </button>
           );
         })}
