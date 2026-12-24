@@ -34,11 +34,11 @@ export function SaveArtworkButton({
       variant: nowSaved ? "success" : "info",
       title: nowSaved
         ? locale === "es"
-          ? "Guardada en Mi Atelier"
-          : "Saved to My Atelier"
+          ? "Guardada en tu Atelier"
+          : "Saved to your Atelier"
         : locale === "es"
-          ? "Quitada de Mi Atelier"
-          : "Removed from My Atelier",
+          ? "Retirada de tu Atelier"
+          : "Removed from your Atelier",
       description: artworkTitle,
     });
   };
@@ -50,14 +50,14 @@ export function SaveArtworkButton({
         onClick={handleClick}
         aria-label={saved ? savedLabel : saveLabel}
         aria-pressed={saved}
-        className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border backdrop-blur-md transition-all active:scale-95 ${
+        className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center border backdrop-blur-md transition-all active:scale-95 ${
           saved
-            ? "border-crimson bg-crimson text-[#faf6ee] shadow-md"
-            : "border-gold/35 bg-obsidian/75 text-[#f1e9dc] hover:border-gold hover:text-gold"
+            ? "border-crimson bg-crimson text-[#faf6ee]"
+            : "border-gold/35 bg-obsidian/75 text-[#f3ede4] hover:border-gold hover:text-gold"
         }`}
       >
         <Bookmark
-          className={`h-4 w-4 ${saved ? "fill-current" : ""}`}
+          className={`h-3.5 w-3.5 ${saved ? "fill-current" : ""}`}
           aria-hidden="true"
         />
       </button>
@@ -69,14 +69,14 @@ export function SaveArtworkButton({
       type="button"
       onClick={handleClick}
       aria-pressed={saved}
-      className={`inline-flex h-11 cursor-pointer items-center gap-2 rounded-full border px-5 text-xs font-semibold transition-all active:scale-[0.98] ${
+      className={`inline-flex h-11 cursor-pointer items-center gap-2.5 border px-5 font-mono text-[10.5px] uppercase tracking-[0.2em] transition-all active:scale-[0.98] ${
         saved
-          ? "border-crimson bg-crimson text-[#faf6ee] shadow-sm"
-          : "border-border bg-surface text-foreground hover:border-gold hover:text-gold"
+          ? "border-crimson bg-crimson text-[#faf6ee]"
+          : "border-border bg-transparent text-foreground hover:border-gold hover:text-gold"
       }`}
     >
       <Bookmark
-        className={`h-4 w-4 ${saved ? "fill-current" : ""}`}
+        className={`h-3.5 w-3.5 ${saved ? "fill-current" : ""}`}
         aria-hidden="true"
       />
       <span>{saved ? savedLabel : saveLabel}</span>

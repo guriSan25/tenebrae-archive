@@ -8,9 +8,15 @@ interface ArtworkMagnifierProps {
   src: string;
   alt: string;
   hint: string;
+  accentHex?: string;
 }
 
-export function ArtworkMagnifier({ src, alt, hint }: ArtworkMagnifierProps) {
+export function ArtworkMagnifier({
+  src,
+  alt,
+  hint,
+  accentHex = "#c9a55c",
+}: ArtworkMagnifierProps) {
   const [active, setActive] = useState(false);
   const [coords, setCoords] = useState({ x: 50, y: 50, px: 0, py: 0 });
 
@@ -24,41 +30,64 @@ export function ArtworkMagnifier({ src, alt, hint }: ArtworkMagnifierProps) {
   };
 
   return (
-    <div>
+    <div
+      onMouseEnter={() => setActive(true)}
+      onMouseLeave={() => setActive(false)}
+      onMouseMove={handleMouseMove}
+      className="relative h-[70vh] min-h-[460px] w-full cursor-crosshair overflow-hidden bg-[#050505] lg:h-[calc(100vh-4rem)]"
+    >
+      {/* Subtle atmospheric color echo behind the canvas */}
       <div
-        onMouseEnter={() => setActive(true)}
-        onMouseLeave={() => setActive(false)}
-        onMouseMove={handleMouseMove}
-        className="museum-frame relative aspect-[4/5] w-full cursor-crosshair overflow-hidden rounded-2xl border border-gold/30 bg-[#0b0908]"
-      >
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          unoptimized
-          priority
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-contain p-3"
+        aria-hidden="true"
+        style={{
+          background: `radial-gradient(ellipse 68% 68% at 50% 50%, ${accentHex}24, transparent 72%)`,
+        }}
+        className="pointer-events-none absolute inset-0"
+      />
+
+      {/* Full-bleed natural canvas presentation — zero frame, zero border */}
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        unoptimized
+        priority
+        sizes="(max-width: 1024px) 100vw, 58vw"
+        className="object-contain object-center transition-transform duration-700"
+      />
+
+      {/* Soft right-edge atmospheric blend into the reading room on desktop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-l from-background via-background/45 to-transparent lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/85 via-background/25 to-transparent lg:from-[#050505]/70"
+      />
+
+      {/* Circular Glass Curatorial Loupe */}
+      {active && (
+        <div
+          aria-hidden="true"
+          style={{
+            left: `${coords.px - 90}px`,
+            top: `${coords.py - 90}px`,
+            backgroundImage: `url(${src})`,
+            backgroundPosition: `${coords.x}% ${coords.y}%`,
+            backgroundSize: "260%",
+          }}
+          className="pointer-events-none absolute z-20 hidden h-[180px] w-[180px] rounded-full border border-gold/75 bg-[#050505] bg-no-repeat shadow-[0_20px_50px_rgba(0,0,0,0.85)] ring-4 ring-black/60 md:block"
         />
+      )}
 
-        {/* Circular Glass Curatorial Loupe */}
-        {active && (
-          <div
-            aria-hidden="true"
-            style={{
-              left: `${coords.px - 84}px`,
-              top: `${coords.py - 84}px`,
-              backgroundImage: `url(${src})`,
-              backgroundPosition: `${coords.x}% ${coords.y}%`,
-              backgroundSize: "260%",
-            }}
-            className="pointer-events-none absolute z-20 hidden h-[168px] w-[168px] rounded-full border-2 border-gold bg-[#0b0908] bg-no-repeat shadow-[0_14px_38px_rgba(0,0,0,0.75)] ring-4 ring-obsidian/60 md:block"
-          />
-        )}
-      </div>
-
-      <p className="mt-3 flex items-center justify-center gap-1.5 font-mono text-[11px] text-muted">
-        <ZoomIn className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+      {/* Whisper-quiet hover hint that disappears while inspecting */}
+      <p
+        className={`pointer-events-none absolute bottom-5 left-6 z-10 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.24em] text-[#f3ede4]/55 transition-opacity duration-300 ${
+          active ? "opacity-0" : "opacity-100"
+        }`}
+      >
+        <ZoomIn className="h-3.5 w-3.5 text-gold/80" aria-hidden="true" />
         <span>{hint}</span>
       </p>
     </div>
