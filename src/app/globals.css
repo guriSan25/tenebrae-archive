@@ -176,3 +176,26 @@ body {
 .animate-mist {
   animation: slowMistDrift 11s ease-in-out infinite;
 }
+
+/* Refined razor-thin editorial scrollbar (eliminates clunky default gray bars) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(210, 176, 104, 0.32) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(210, 176, 104, 0.28);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(210, 176, 104, 0.55);
+}

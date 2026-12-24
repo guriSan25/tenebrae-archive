@@ -82,13 +82,13 @@ export function ReservationModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-gold/35 bg-surface p-6 shadow-2xl"
+        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-gold/35 bg-surface p-7 shadow-2xl"
       >
         <button
           type="button"
           onClick={closeModal}
           aria-label={dict.closeModal}
-          className="absolute right-4 top-4 rounded-full border border-border p-1.5 text-muted transition-colors hover:border-gold hover:text-foreground"
+          className="absolute right-5 top-5 p-1.5 text-muted transition-colors hover:text-foreground"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

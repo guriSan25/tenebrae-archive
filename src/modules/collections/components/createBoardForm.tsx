@@ -43,9 +43,9 @@ export function CreateBoardForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-border bg-surface p-6"
+      className="bg-surface/75 p-6"
     >
-      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold">
         {dict.createBoard}
       </p>
 
@@ -59,7 +59,7 @@ export function CreateBoardForm({
             required
             minLength={2}
             maxLength={60}
-            className="h-11 w-full rounded-xl border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted focus:border-gold focus:outline-none"
+            className="h-11 w-full border border-border/70 bg-background px-4 text-sm text-foreground placeholder:text-muted focus:border-gold focus:outline-none"
           />
         </div>
         <div className="md:col-span-5">
@@ -69,7 +69,7 @@ export function CreateBoardForm({
             onChange={(e) => setDescription(e.target.value)}
             placeholder={dict.boardDescPlaceholder}
             maxLength={180}
-            className="h-11 w-full rounded-xl border border-border bg-background px-4 text-sm text-foreground placeholder:text-muted focus:border-gold focus:outline-none"
+            className="h-11 w-full border border-border/70 bg-background px-4 text-sm text-foreground placeholder:text-muted focus:border-gold focus:outline-none"
           />
         </div>
         <div className="flex items-center justify-between gap-3 md:col-span-2 md:justify-end">
