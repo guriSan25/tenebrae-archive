@@ -76,6 +76,14 @@ export function HomeGalleryView({
   const prefersReducedMotion = useReducedMotion();
   const isEs = locale === "es";
 
+  const sanctuaryRef = useRef<HTMLElement>(null);
+  const { scrollYProgress: sanctuaryProgress } = useScroll({
+    target: sanctuaryRef,
+    offset: ["start end", "end start"],
+  });
+  const closeupY = useTransform(sanctuaryProgress, [0, 1], [30, -30]);
+  const closeupScale = useTransform(sanctuaryProgress, [0, 1], [1.02, 1.09]);
+
   const legacyRef = useRef<HTMLElement>(null);
   const { scrollYProgress: legacyProgress } = useScroll({
     target: legacyRef,
@@ -90,11 +98,17 @@ export function HomeGalleryView({
 
       {/* ACT II: MANIFESTO + CHIAROSCURO SCULPTURE CLOSE-UP */}
       <section
+        ref={sanctuaryRef}
         id="sanctuary"
         className="relative overflow-hidden border-b border-border py-28 sm:py-36"
       >
-        <div
+        <motion.div
           aria-hidden="true"
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { y: closeupY, scale: closeupScale }
+          }
           className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-55 lg:w-[66%] lg:opacity-90"
         >
           <Image
@@ -106,7 +120,7 @@ export function HomeGalleryView({
             className="statue-mask-radial object-cover object-right"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-background via-background/72 to-transparent" />
-        </div>
+        </motion.div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <MotionReveal className="max-w-xl">
@@ -305,7 +319,7 @@ export function HomeGalleryView({
               >
                 <Link
                   href={`/${locale}/masters`}
-                  className="group relative block overflow-hidden border border-border/80 bg-obsidian transition-colors duration-500 hover:border-gold/65"
+                  className="group relative block overflow-hidden bg-obsidian transition-transform duration-500 hover:-translate-y-1.5"
                 >
                   <div className="relative aspect-[3/4] w-full overflow-hidden">
                     <Image

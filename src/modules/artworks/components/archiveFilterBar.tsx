@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { ChevronDown, RotateCcw, Search } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
@@ -121,32 +122,44 @@ export function ArchiveFilterBar({
         </div>
       </div>
 
-      {/* Quiet Second Row: Tactile Atmosphere Chips + Pigment Jewels + Count */}
+      {/* Quiet Second Row: Gliding Atmosphere Chips + Pigment Jewels + Count */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => setMood("all")}
-            className={`cursor-pointer px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
+            className={`relative cursor-pointer px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
               mood === "all"
-                ? "bg-surface-elevated text-foreground"
-                : "text-muted hover:bg-surface/60 hover:text-foreground"
+                ? "text-foreground"
+                : "text-muted hover:text-foreground"
             }`}
           >
-            {dict.allMoods}
+            {mood === "all" && (
+              <motion.span
+                layoutId="archive-mood-active"
+                transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                className="absolute inset-0 bg-surface-elevated"
+              />
+            )}
+            <span className="relative z-10">{dict.allMoods}</span>
           </button>
           {facets.moods.map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setMood(m)}
-              className={`cursor-pointer px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-all duration-300 ${
-                mood === m
-                  ? "bg-surface-elevated text-gold"
-                  : "text-muted hover:bg-surface/60 hover:text-foreground"
+              className={`relative cursor-pointer px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                mood === m ? "text-gold" : "text-muted hover:text-foreground"
               }`}
             >
-              {dict.moods[m] ?? m}
+              {mood === m && (
+                <motion.span
+                  layoutId="archive-mood-active"
+                  transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                  className="absolute inset-0 bg-surface-elevated"
+                />
+              )}
+              <span className="relative z-10">{dict.moods[m] ?? m}</span>
             </button>
           ))}
         </div>

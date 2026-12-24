@@ -20,7 +20,7 @@ export function ExhibitionCard({
 
   return (
     <article className="group flex h-full flex-col">
-      <div className="relative aspect-[16/10] w-full overflow-hidden border border-border/80 bg-[#050505] transition-colors duration-500 group-hover:border-gold/55">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050505]">
         <Image
           src={exhibition.coverImagePath}
           alt={exhibition.title}
@@ -31,7 +31,7 @@ export function ExhibitionCard({
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/75 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent"
         />
         <span className="absolute bottom-3.5 left-4 font-mono text-[10px] uppercase tracking-[0.22em] text-[#f3ede4]/90">
           {exhibition.dateRange}

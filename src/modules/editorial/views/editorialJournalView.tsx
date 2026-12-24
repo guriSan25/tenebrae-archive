@@ -46,7 +46,7 @@ export function EditorialJournalView({
               <button
                 type="button"
                 onClick={() => setSelected(essay)}
-                className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border border-border/80 bg-[#050505] text-left transition-colors duration-500 group-hover:border-gold/55"
+                className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-[#050505] text-left"
               >
                 <Image
                   src={essay.coverImage}
@@ -55,6 +55,10 @@ export function EditorialJournalView({
                   unoptimized
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover grayscale-[35%] transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/15 to-transparent"
                 />
               </button>
 
