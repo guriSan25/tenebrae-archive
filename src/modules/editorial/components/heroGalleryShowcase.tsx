@@ -110,21 +110,8 @@ export function HeroGalleryShowcase({
           <div className="animate-mist absolute -bottom-24 left-1/2 h-[260px] w-[1080px] -translate-x-1/2 rounded-full bg-gradient-to-t from-foreground/[0.08] via-foreground/[0.025] to-transparent blur-3xl dark:from-white/[0.07]" />
         </div>
 
-        {/* Ultra-Subtle Top Coordinates (Almost Translucent) */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.1 }}
-          className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-6 pt-5 font-mono text-[9.5px] uppercase tracking-[0.34em] text-foreground/28 sm:px-10 lg:px-12"
-        >
-          <span>{dict.heroEdition}</span>
-          <span className="hidden sm:inline">
-            {isEs ? "SALAS I — XXVI" : "GALLERIES I — XXVI"}
-          </span>
-        </motion.div>
-
         {/* CENTER STAGE: Carved TENEBRAE + Authentic 17th-Century Chiaroscuro Mater Dolorosa */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center justify-center px-4 pt-6">
           {/* Ghostly Carved Wordmark Behind the Masterwork */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
