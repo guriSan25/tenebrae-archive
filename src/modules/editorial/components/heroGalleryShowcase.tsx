@@ -13,6 +13,7 @@ import {
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
+import { PenumbraCanvas } from "@/shared/components/penumbraCanvas";
 
 interface HeroGalleryShowcaseProps {
   locale: Locale;
@@ -76,12 +77,12 @@ export function HeroGalleryShowcase({
     >
       {/* Sticky Viewport Sanctuary Stage (Fits 100% Above the Fold Beneath Header) */}
       <div className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden">
-        {/* Quiet Chiaroscuro Mist & Subtle Top Moonlight */}
+        {/* Live 60fps Cathedral Mist, Moonlight Shafts & Floating Ash Motes */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <div className="absolute left-1/2 top-[-10%] h-[480px] w-[680px] -translate-x-1/2 rounded-full bg-white/[0.045] blur-[150px]" />
+          <PenumbraCanvas intensity="hero" />
           <div className="animate-mist absolute -bottom-24 left-1/2 h-[260px] w-[1080px] -translate-x-1/2 rounded-full bg-gradient-to-t from-foreground/[0.08] via-foreground/[0.025] to-transparent blur-3xl dark:from-white/[0.07]" />
         </div>
 
