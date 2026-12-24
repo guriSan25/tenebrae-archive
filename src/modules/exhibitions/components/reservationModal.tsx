@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Minus, Plus, X } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
+import { EditorialDatePicker } from "@/shared/components/editorialDatePicker";
 import { useToastStore } from "@/shared/store/useToastStore";
 import { submitReservationApi } from "../services/reservationsApi";
 import { useBookingStore } from "../store/useBookingStore";
@@ -259,15 +260,14 @@ export function ReservationModal({
                     {/* Date + Sculptural Guest Stepper */}
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                           {dict.visitDate}
-                        </label>
-                        <input
-                          type="date"
-                          required
+                        </span>
+                        <EditorialDatePicker
                           value={visitDate}
-                          onChange={(e) => setVisitDate(e.target.value)}
-                          className="mt-2.5 h-11 w-full border-b border-border/80 bg-transparent font-mono text-xs tracking-[0.12em] text-foreground transition-colors focus:border-gold focus:outline-none"
+                          onChange={setVisitDate}
+                          locale={locale}
+                          ariaLabel={dict.visitDate}
                         />
                       </div>
 
