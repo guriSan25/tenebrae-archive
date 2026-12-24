@@ -17,6 +17,7 @@ import { ArtworkCard } from "@/modules/artworks/components/artworkCard";
 import type { ExhibitionDto } from "@/modules/exhibitions/model/exhibitionTypes";
 import { MotionReveal } from "@/shared/components/motionReveal";
 import type { EssayDto } from "../model/editorialTypes";
+import { CinematicReelShowcase } from "../components/cinematicReelShowcase";
 import { HeroGalleryShowcase } from "../components/heroGalleryShowcase";
 
 interface HomeGalleryViewProps {
@@ -84,13 +85,6 @@ export function HomeGalleryView({
   const closeupY = useTransform(sanctuaryProgress, [0, 1], [30, -30]);
   const closeupScale = useTransform(sanctuaryProgress, [0, 1], [1.02, 1.09]);
 
-  const legacyRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: legacyProgress } = useScroll({
-    target: legacyRef,
-    offset: ["start end", "end start"],
-  });
-  const museY = useTransform(legacyProgress, [0, 1], [36, -36]);
-
   return (
     <div className="bg-background">
       {/* ACT I: FULL-VIEWPORT MONUMENTAL GOTHIC HERO */}
@@ -152,16 +146,13 @@ export function HomeGalleryView({
         </div>
       </section>
 
-      {/* ACT III: OUR LEGACY — SCULPTED CINZEL DECORATIVE + FLOATING TRANSPARENT MUSE */}
-      <section
-        ref={legacyRef}
-        className="relative overflow-hidden border-b border-border py-28 sm:py-36"
-      >
+      {/* ACT III: LIVING HORIZONTAL DARK-ART CINEMATIC REEL */}
+      <section className="relative overflow-hidden border-b border-border py-28 sm:py-36">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex select-none items-center justify-center"
         >
-          <span className="font-gothic text-[clamp(3.6rem,13vw,11.5rem)] leading-none tracking-[0.12em] text-foreground/[0.065] dark:text-[#f3ede4]/[0.075]">
+          <span className="font-gothic text-[clamp(3.6rem,13vw,11.5rem)] leading-none tracking-[0.12em] text-foreground/[0.05] dark:text-[#f3ede4]/[0.055]">
             {isEs ? "LEGADO" : "LEGACY"}
           </span>
         </div>
@@ -198,21 +189,9 @@ export function HomeGalleryView({
             </Link>
           </MotionReveal>
 
-          <div className="flex justify-center lg:col-span-7">
-            <motion.div
-              style={prefersReducedMotion ? undefined : { y: museY }}
-              className="relative h-[460px] w-full max-w-[440px] sm:h-[580px]"
-            >
-              <Image
-                src="/images/sculptures/angel-hero.png"
-                alt="TENEBRAE Escultura Gótica Alada"
-                fill
-                unoptimized
-                sizes="(max-width: 768px) 90vw, 440px"
-                className="statue-mask-vertical object-contain drop-shadow-[0_28px_64px_rgba(0,0,0,0.88)]"
-              />
-            </motion.div>
-          </div>
+          <MotionReveal delay={0.12} className="lg:col-span-7">
+            <CinematicReelShowcase locale={locale} />
+          </MotionReveal>
         </div>
       </section>
 
