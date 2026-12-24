@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${cinzelDecorative.variable} ${bodoniModa.variable} ${instrumentSans.variable} ${cinzel.variable}`}
+      className={`dark ${cinzelDecorative.variable} ${bodoniModa.variable} ${instrumentSans.variable} ${cinzel.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-crimson selection:text-[#faf6ee]">
         <ThemeProvider>

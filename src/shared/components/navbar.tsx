@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
 import {
   AnimatePresence,
   motion,
@@ -11,7 +10,7 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { Bookmark, Menu, Moon, Sun, X } from "lucide-react";
+import { Bookmark, Menu, X } from "lucide-react";
 import { getAlternateLocale, type Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { useCollectionsStore } from "@/modules/collections";
@@ -24,7 +23,6 @@ interface NavbarProps {
 export function Navbar({ locale, dict }: NavbarProps) {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
-  const { resolvedTheme, setTheme } = useTheme();
   const savedCount = useCollectionsStore((s) => s.savedSlugs.length);
 
   const [mounted, setMounted] = useState(false);
@@ -148,7 +146,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
         </nav>
 
         {/* Right Architectural Utility Controls */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
           <Link
             href={switchedPath}
             aria-label={dict.nav.switchLanguage}
@@ -158,25 +156,6 @@ export function Navbar({ locale, dict }: NavbarProps) {
             <span className="text-border">/</span>
             <span>{altLocale.toUpperCase()}</span>
           </Link>
-
-          <button
-            type="button"
-            onClick={() =>
-              setTheme(resolvedTheme === "dark" ? "light" : "dark")
-            }
-            aria-label={dict.nav.toggleTheme}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center border border-transparent text-muted transition-colors hover:border-border hover:text-gold"
-          >
-            {mounted ? (
-              resolvedTheme === "dark" ? (
-                <Sun className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Moon className="h-4 w-4" aria-hidden="true" />
-              )
-            ) : (
-              <span className="h-4 w-4" />
-            )}
-          </button>
 
           <button
             type="button"

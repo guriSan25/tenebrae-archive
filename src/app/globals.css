@@ -30,32 +30,9 @@
 }
 
 /* =========================================================
-   LIGHT THEME — Modo Pergamino Clásico (Editorial Manuscript)
+   TENEBRAE — Permanent Obsidian Chiaroscuro Palette (#050505)
    ========================================================= */
-:root {
-  --bg: #f2ece1;
-  --fg: #141110;
-  --surface: #f9f5ec;
-  --surface-elevated: #eae1d1;
-  --muted: #5a5047;
-  --border-color: #d6cab5;
-
-  --crimson: #7e1c20;
-  --crimson-hover: #9c2529;
-  --crimson-soft: rgba(126, 28, 32, 0.1);
-
-  --gold: #916c30;
-  --gold-soft: rgba(145, 108, 48, 0.12);
-
-  --patina: #385042;
-  --patina-soft: rgba(56, 80, 66, 0.12);
-
-  color-scheme: light;
-}
-
-/* =========================================================
-   DARK THEME (DEFAULT) — Pitch-Black Gothic Editorial (#050505)
-   ========================================================= */
+:root,
 .dark {
   --bg: #050505;
   --fg: #f3ede4;

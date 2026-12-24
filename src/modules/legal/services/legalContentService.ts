@@ -131,7 +131,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "2. Preferencias editoriales",
           paragraphs: [
-            "Si lo autorizas, guardamos tu tema visual preferido (Chiaroscuro Nocturno o Modo Pergamino) para mantener una experiencia consistente entre visitas.",
+            "Si lo autorizas, recordamos tus filtros recientes y preferencias de recorrido para ofrecer una experiencia continua entre visitas.",
           ],
         },
         {
@@ -156,7 +156,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "2. Editorial Preferences",
           paragraphs: [
-            "When enabled, your preferred theme (Chiaroscuro Nocturnal or Classic Parchment) is remembered across sessions.",
+            "When enabled, your recent gallery filters and reading preferences are remembered across sessions.",
           ],
         },
         {
