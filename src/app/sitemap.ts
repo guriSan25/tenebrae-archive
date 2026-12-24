@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const locale of locales) {
-    for (const route of ["", "/archive", "/exhibitions", "/atelier", "/journal"]) {
+    for (const route of ["", "/archive", "/masters", "/exhibitions", "/atelier", "/journal"]) {
       entries.push({
         url: `${siteUrl}/${locale}${route}`,
         changeFrequency: "weekly",

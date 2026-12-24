@@ -21,6 +21,7 @@ export interface Dictionary {
   nav: {
     home: string;
     archive: string;
+    masters: string;
     exhibitions: string;
     atelier: string;
     journal: string;
@@ -204,6 +205,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     nav: {
       home: "Galería",
       archive: "Archivo",
+      masters: "Maestros",
       exhibitions: "Exposiciones",
       atelier: "Mi Atelier",
       journal: "Bitácora",
@@ -430,6 +432,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     nav: {
       home: "Gallery",
       archive: "Archive",
+      masters: "Masters",
       exhibitions: "Exhibitions",
       atelier: "My Atelier",
       journal: "Journal",

@@ -54,6 +54,14 @@ export function Footer({ locale, dict }: FooterProps) {
               </li>
               <li>
                 <Link
+                  href={`/${locale}/masters`}
+                  className="text-muted transition-colors hover:text-gold"
+                >
+                  {dict.nav.masters}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href={`/${locale}/exhibitions`}
                   className="text-muted transition-colors hover:text-gold"
                 >

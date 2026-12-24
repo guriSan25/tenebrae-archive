@@ -34,6 +34,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
   const navItems = [
     { href: `/${locale}`, label: dict.nav.home, exact: true },
     { href: `/${locale}/archive`, label: dict.nav.archive, exact: false },
+    { href: `/${locale}/masters`, label: dict.nav.masters, exact: false },
     { href: `/${locale}/exhibitions`, label: dict.nav.exhibitions, exact: false },
     { href: `/${locale}/journal`, label: dict.nav.journal, exact: false },
     { href: `/${locale}/atelier`, label: dict.nav.atelier, exact: false },
