@@ -46,6 +46,6 @@ describe("exhibitions module — reservation schema & ticket codes", () => {
 
   it("generates structured vintage ticket codes", () => {
     const code = generateTicketCode("EXH-I");
-    expect(code).toMatch(/^NOC-EXHI-[A-Z0-9]{4}$/);
+    expect(code).toMatch(/^TEN-EXHI-[A-Z0-9]{4}$/);
   });
 });

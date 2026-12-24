@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, X } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
-import { EditorialAlert } from "@/shared/components/editorialAlert";
-import { EditorialButton } from "@/shared/components/editorialButton";
 import { useToastStore } from "@/shared/store/useToastStore";
 import { submitReservationApi } from "../services/reservationsApi";
 import { useBookingStore } from "../store/useBookingStore";
@@ -30,17 +30,26 @@ export function ReservationModal({
   const [visitorName, setVisitorName] = useState("");
   const [visitorEmail, setVisitorEmail] = useState("");
   const [visitDate, setVisitDate] = useState("2027-02-14");
-  const [timeSlot, setTimeSlot] = useState<"11:00" | "14:00" | "17:00" | "19:30">("17:00");
+  const [timeSlot, setTimeSlot] = useState<
+    "11:00" | "14:00" | "17:00" | "19:30"
+  >("17:00");
   const [guests, setGuests] = useState(1);
   const [acceptPrivacy, setAcceptPrivacy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  if (!activeExhibition) return null;
+  useEffect(() => {
+    if (!activeExhibition) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeExhibition, closeModal]);
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!acceptPrivacy) return;
+    if (!activeExhibition || !acceptPrivacy) return;
     setSubmitting(true);
     setErrorMsg(null);
 
@@ -73,168 +82,235 @@ export function ReservationModal({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={dict.modalTitle}
-      onClick={closeModal}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-obsidian/80 p-4 backdrop-blur-sm"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto border border-gold/35 bg-surface p-7 shadow-2xl"
-      >
-        <button
-          type="button"
+    <AnimatePresence>
+      {activeExhibition && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label={dict.modalTitle}
           onClick={closeModal}
-          aria-label={dict.closeModal}
-          className="absolute right-5 top-5 p-1.5 text-muted transition-colors hover:text-foreground"
+          className="fixed inset-0 z-[75] flex bg-[#050505]/92 backdrop-blur-md"
         >
-          <X className="h-4 w-4" aria-hidden="true" />
-        </button>
-
-        {issuedTicket ? (
-          <VintageTicketPass
-            ticket={issuedTicket}
-            dict={dict}
-            onClose={closeModal}
-          />
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
-                {activeExhibition.code} · {activeExhibition.galleryHall}
-              </p>
-              <h3 className="mt-1 font-display text-2xl font-semibold text-foreground">
-                {activeExhibition.title}
-              </h3>
-            </div>
-
-            <EditorialAlert variant="info">{dict.modalNotice}</EditorialAlert>
-
-            {errorMsg && (
-              <EditorialAlert variant="error">{errorMsg}</EditorialAlert>
-            )}
-
-            <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-muted">
-                {dict.visitorName}
-              </label>
-              <input
-                type="text"
-                required
-                minLength={2}
-                value={visitorName}
-                onChange={(e) => setVisitorName(e.target.value)}
-                placeholder={dict.visitorNamePlaceholder}
-                className="mt-1.5 h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-gold focus:outline-none"
+          {/* LEFT EXHIBITION ARTWORK WING (Desktop) */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.985 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            onClick={closeModal}
+            className="relative hidden flex-1 cursor-pointer items-center justify-center overflow-hidden bg-[#050505] p-12 lg:flex xl:p-16"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative h-full w-full max-w-3xl cursor-default"
+            >
+              <Image
+                src={activeExhibition.coverImagePath}
+                alt={activeExhibition.title}
+                fill
+                unoptimized
+                sizes="52vw"
+                className="object-contain object-center drop-shadow-[0_36px_80px_rgba(0,0,0,0.92)]"
               />
-            </div>
-
-            <div>
-              <label className="block font-mono text-[11px] uppercase tracking-wider text-muted">
-                {dict.visitorEmail}
-              </label>
-              <input
-                type="email"
-                required
-                value={visitorEmail}
-                onChange={(e) => setVisitorEmail(e.target.value)}
-                placeholder={dict.visitorEmailPlaceholder}
-                className="mt-1.5 h-11 w-full rounded-xl border border-border bg-background px-3.5 text-sm text-foreground focus:border-gold focus:outline-none"
-              />
-            </div>
-
-            <div className="grid grid-cols-3 gap-3">
-              <div className="col-span-1">
-                <label className="block font-mono text-[10px] uppercase tracking-wider text-muted">
-                  {dict.visitDate}
-                </label>
-                <input
-                  type="date"
-                  required
-                  value={visitDate}
-                  onChange={(e) => setVisitDate(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-xl border border-border bg-background px-2.5 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
-                />
-              </div>
-              <div className="col-span-1">
-                <label className="block font-mono text-[10px] uppercase tracking-wider text-muted">
-                  {dict.timeSlot}
-                </label>
-                <select
-                  value={timeSlot}
-                  onChange={(e) =>
-                    setTimeSlot(
-                      e.target.value as "11:00" | "14:00" | "17:00" | "19:30",
-                    )
-                  }
-                  className="mt-1.5 h-10 w-full rounded-xl border border-border bg-background px-2.5 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
-                >
-                  <option value="11:00">11:00</option>
-                  <option value="14:00">14:00</option>
-                  <option value="17:00">17:00</option>
-                  <option value="19:30">19:30</option>
-                </select>
-              </div>
-              <div className="col-span-1">
-                <label className="block font-mono text-[10px] uppercase tracking-wider text-muted">
-                  {dict.guests}
-                </label>
-                <select
-                  value={guests}
-                  onChange={(e) => setGuests(Number(e.target.value))}
-                  className="mt-1.5 h-10 w-full rounded-xl border border-border bg-background px-2.5 font-mono text-xs text-foreground focus:border-gold focus:outline-none"
-                >
-                  {[1, 2, 3, 4].map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
+              <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.26em] text-[#f3ede4]/50">
+                <span>{activeExhibition.galleryHall}</span>
+                <span>{activeExhibition.dateRange}</span>
               </div>
             </div>
+          </motion.div>
 
-            <label className="flex items-start gap-2.5 pt-1 text-xs leading-relaxed text-muted">
-              <input
-                type="checkbox"
-                checked={acceptPrivacy}
-                onChange={(e) => setAcceptPrivacy(e.target.checked)}
-                required
-                className="mt-0.5 h-4 w-4 rounded border-border accent-crimson"
-              />
-              <span>
-                {dict.privacyAcceptPrefix}
-                <Link
-                  href={`/${locale}/legal/privacy`}
-                  className="font-semibold text-gold underline"
-                >
-                  {dict.privacyLink}
-                </Link>
-                {dict.privacyAcceptSuffix}
+          {/* RIGHT OBSIDIAN EDITORIAL RESERVATION DRAWER */}
+          <motion.aside
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex h-full w-full flex-col border-l border-border/70 bg-background shadow-[0_0_90px_rgba(0,0,0,0.9)] lg:w-[540px] xl:w-[580px]"
+          >
+            <header className="flex items-center justify-between border-b border-border/60 px-7 py-5 sm:px-10">
+              <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
+                {activeExhibition.code} · {activeExhibition.dateRange}
               </span>
-            </label>
-
-            <div className="flex justify-end gap-2.5 pt-2">
-              <EditorialButton
+              <button
                 type="button"
-                variant="outline"
-                size="sm"
                 onClick={closeModal}
+                aria-label={dict.closeModal}
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-muted transition-colors hover:text-foreground"
               >
-                {dict.closeModal}
-              </EditorialButton>
-              <EditorialButton
-                type="submit"
-                size="sm"
-                disabled={submitting || !acceptPrivacy}
-              >
-                {submitting ? dict.submitting : dict.submitBooking}
-              </EditorialButton>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </header>
+
+            <div className="flex-1 overflow-y-auto px-7 py-9 sm:px-10 sm:py-11">
+              {issuedTicket ? (
+                <VintageTicketPass
+                  ticket={issuedTicket}
+                  dict={dict}
+                  onClose={closeModal}
+                />
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-7">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
+                      {activeExhibition.galleryHall}
+                    </p>
+                    <h3 className="mt-2 font-display text-3xl font-normal leading-tight text-foreground sm:text-4xl">
+                      {activeExhibition.title}
+                    </h3>
+                  </div>
+
+                  {errorMsg && (
+                    <p className="border-l-2 border-crimson pl-3 text-xs text-crimson">
+                      {errorMsg}
+                    </p>
+                  )}
+
+                  <div className="space-y-6 pt-2">
+                    <div>
+                      <label className="block font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
+                        {dict.visitorName}
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        minLength={2}
+                        value={visitorName}
+                        onChange={(e) => setVisitorName(e.target.value)}
+                        placeholder={dict.visitorNamePlaceholder}
+                        className="mt-2 h-11 w-full border-b border-border/80 bg-transparent px-0 text-base text-foreground placeholder:text-muted/55 transition-colors focus:border-gold focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
+                        {dict.visitorEmail}
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={visitorEmail}
+                        onChange={(e) => setVisitorEmail(e.target.value)}
+                        placeholder={dict.visitorEmailPlaceholder}
+                        className="mt-2 h-11 w-full border-b border-border/80 bg-transparent px-0 text-base text-foreground placeholder:text-muted/55 transition-colors focus:border-gold focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                      <div>
+                        <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                          {dict.visitDate}
+                        </label>
+                        <input
+                          type="date"
+                          required
+                          value={visitDate}
+                          onChange={(e) => setVisitDate(e.target.value)}
+                          className="mt-2 h-11 w-full border-b border-border/80 bg-transparent font-mono text-xs text-foreground transition-colors focus:border-gold focus:outline-none"
+                        />
+                      </div>
+
+                      <div className="relative">
+                        <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                          {dict.timeSlot}
+                        </label>
+                        <select
+                          value={timeSlot}
+                          onChange={(e) =>
+                            setTimeSlot(
+                              e.target.value as
+                                | "11:00"
+                                | "14:00"
+                                | "17:00"
+                                | "19:30",
+                            )
+                          }
+                          className="mt-2 h-11 w-full cursor-pointer appearance-none border-b border-border/80 bg-transparent pr-6 font-mono text-xs text-foreground transition-colors focus:border-gold focus:outline-none [&>option]:bg-background"
+                        >
+                          <option value="11:00">11:00</option>
+                          <option value="14:00">14:00</option>
+                          <option value="17:00">17:00</option>
+                          <option value="19:30">19:30</option>
+                        </select>
+                        <ChevronDown
+                          className="pointer-events-none absolute bottom-3.5 right-0 h-3.5 w-3.5 text-muted"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <div className="relative">
+                        <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                          {dict.guests}
+                        </label>
+                        <select
+                          value={guests}
+                          onChange={(e) => setGuests(Number(e.target.value))}
+                          className="mt-2 h-11 w-full cursor-pointer appearance-none border-b border-border/80 bg-transparent pr-6 font-mono text-xs text-foreground transition-colors focus:border-gold focus:outline-none [&>option]:bg-background"
+                        >
+                          {[1, 2, 3, 4].map((n) => (
+                            <option key={n} value={n}>
+                              {n}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown
+                          className="pointer-events-none absolute bottom-3.5 right-0 h-3.5 w-3.5 text-muted"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <label className="flex cursor-pointer items-start gap-3 pt-2 text-xs leading-relaxed text-muted">
+                    <input
+                      type="checkbox"
+                      checked={acceptPrivacy}
+                      onChange={(e) => setAcceptPrivacy(e.target.checked)}
+                      required
+                      className="mt-0.5 h-4 w-4 accent-gold"
+                    />
+                    <span>
+                      {dict.privacyAcceptPrefix}
+                      <Link
+                        href={`/${locale}/legal/privacy`}
+                        className="text-foreground underline decoration-gold/60 underline-offset-4 hover:text-gold"
+                      >
+                        {dict.privacyLink}
+                      </Link>
+                      {dict.privacyAcceptSuffix}
+                    </span>
+                  </label>
+
+                  <p className="text-[11px] leading-relaxed text-muted/75">
+                    {dict.modalNotice}
+                  </p>
+
+                  <div className="flex items-center justify-between border-t border-border/60 pt-6">
+                    <button
+                      type="button"
+                      onClick={closeModal}
+                      className="cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.22em] text-muted transition-colors hover:text-foreground"
+                    >
+                      {dict.closeModal}
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={submitting || !acceptPrivacy}
+                      className="cursor-pointer border border-gold/65 bg-gold/10 px-6 py-3 font-mono text-[10.5px] uppercase tracking-[0.24em] text-foreground transition-all hover:border-gold hover:bg-gold hover:text-obsidian disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      {submitting ? dict.submitting : dict.submitBooking}
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
-          </form>
-        )}
-      </div>
-    </div>
+          </motion.aside>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
