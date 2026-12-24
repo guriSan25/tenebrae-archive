@@ -127,28 +127,17 @@ export function PenumbraCanvas({
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Diagonal cathedral moonlight shafts breathing slowly from above
+      // 1. Soft organic nocturnal halo breathing quietly behind the centerpiece (zero hard edges)
       if (intensity === "hero") {
-        ctx.save();
-        for (let r = 0; r < 3; r++) {
-          const sway = Math.sin(time * 0.6 + r * 1.9) * width * 0.045;
-          const beamX = width * (0.32 + r * 0.18) + sway + (pointer.x - 0.5) * 28;
-          const beamWidth = width * (0.12 + r * 0.03);
-          const grad = ctx.createLinearGradient(beamX, 0, beamX + width * 0.08, height * 0.92);
-          grad.addColorStop(0, "rgba(243, 237, 228, 0.055)");
-          grad.addColorStop(0.45, "rgba(210, 176, 104, 0.028)");
-          grad.addColorStop(1, "rgba(5, 5, 5, 0)");
-
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.moveTo(beamX - beamWidth * 0.35, 0);
-          ctx.lineTo(beamX + beamWidth * 0.35, 0);
-          ctx.lineTo(beamX + beamWidth * 1.15, height);
-          ctx.lineTo(beamX - beamWidth * 0.65, height);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
+        const haloX = width * 0.5 + (pointer.x - 0.5) * 32;
+        const haloY = height * 0.42 + (pointer.y - 0.5) * 20;
+        const haloR = Math.min(width, height) * (0.46 + 0.03 * Math.sin(time * 0.7));
+        const halo = ctx.createRadialGradient(haloX, haloY, 0, haloX, haloY, haloR);
+        halo.addColorStop(0, "rgba(243, 237, 228, 0.055)");
+        halo.addColorStop(0.45, "rgba(210, 176, 104, 0.022)");
+        halo.addColorStop(1, "rgba(5, 5, 5, 0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(0, 0, width, height);
       }
 
       // 2. Drifting volumetric gothic smoke veils

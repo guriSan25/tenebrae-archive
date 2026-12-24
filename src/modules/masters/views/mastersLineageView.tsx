@@ -23,7 +23,7 @@ const labels = {
   es: {
     title: "Maestros de la Penumbra",
     subtitle:
-      "Biografías, técnicas y obras comentadas desde el claroscuro barroco y el grabado gótico hasta el surrealismo oscuro de Zdzisław Beksiński y Suguru Tanaka.",
+      "Conoce las mentes detrás de la sombra: su historia, su técnica y el hilo que une a los tenebristas barrocos con los mundos oníricos de Zdzisław Beksiński y Suguru Tanaka.",
     eras: {
       all: "Todos",
       contemporaryDark: "Surrealismo Oscuro",
@@ -37,7 +37,7 @@ const labels = {
   en: {
     title: "Masters of Shadow",
     subtitle:
-      "Biographies, painterly methods, and commented works tracing the lineage from baroque chiaroscuro and gothic etching to Zdzisław Beksiński and Suguru Tanaka.",
+      "Meet the minds behind the dark: their lives, their craft, and the thread linking baroque tenebrists to the haunted visions of Zdzisław Beksiński and Suguru Tanaka.",
     eras: {
       all: "All",
       contemporaryDark: "Dark Surrealism",

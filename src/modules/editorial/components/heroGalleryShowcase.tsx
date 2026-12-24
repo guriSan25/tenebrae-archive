@@ -332,10 +332,10 @@ export function HeroGalleryShowcase({
               </span>
             </h1>
 
-            <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-foreground/38 sm:text-[13px]">
+            <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-foreground/42 sm:text-[13px]">
               {isEs
-                ? "Claroscuro barroco, grabado gótico y surrealismo oscuro en una experiencia silenciosa de contemplación."
-                : "Baroque chiaroscuro, gothic etching, and dark surrealism in a quiet sanctuary of contemplation."}
+                ? "Un archivo vivo de pintura gótica, claroscuro y surrealismo oscuro. Cinco siglos de belleza melancólica para contemplar sin prisa."
+                : "A living archive of gothic painting, chiaroscuro, and dark surrealism—five centuries of melancholic beauty for unhurried contemplation."}
             </p>
 
             <div className="mt-5 flex flex-wrap items-center gap-7">

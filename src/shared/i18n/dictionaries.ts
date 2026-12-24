@@ -241,7 +241,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     archive: {
       title: "Colección Permanente",
       subtitle:
-        "Veintiséis piezas reunidas a lo largo de cinco siglos. Explora por corriente pictórica, siglo, atmósfera o pigmento dominante.",
+        "Recorre veintiséis lienzos y grabados marcados por el silencio, el duelo y la luz rasante. Filtra por época, corriente, atmósfera o pigmento dominante.",
       searchPlaceholder: "Buscar obra, artista o procedencia...",
       allMovements: "Todas las corrientes",
       allCenturies: "Todos los siglos",
@@ -312,7 +312,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     exhibitions: {
       title: "Salas & Exposiciones",
       subtitle:
-        "Muestras temporales de acceso gratuito con pases editoriales de cortesía emitidos al instante.",
+        "Muestras temporales curadas por emoción y simbolismo. Explora cada pabellón y solicita un pase editorial de cortesía para tu recorrido.",
       curatorLabel: "Curaduría",
       hallLabel: "Sala",
       seatsLeft: "pases disponibles",
@@ -343,7 +343,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     atelier: {
       title: "Mi Atelier Privado",
       subtitle:
-        "Tu gabinete personal de estudio. Reúne tus pinturas predilectas y organiza salas temáticas a tu ritmo.",
+        "Tu rincón íntimo dentro de TENEBRAE. Crea salas con tu propio criterio y guarda las obras que resonaron contigo para volver a ellas cuando quieras.",
       createBoard: "Nueva sala privada",
       boardNamePlaceholder: "Ej. Sombras del Siglo XVII",
       boardDescPlaceholder: "Nota curatorial breve (opcional)",
@@ -362,7 +362,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     journal: {
       title: "Bitácora de Penumbra",
       subtitle:
-        "Monografías breves sobre claroscuro barroco, arquitectura gótica, simbolismo y surrealismo oscuro.",
+        "Lecturas íntimas sobre por qué la oscuridad conmueve más que la luz: técnica pictórica, simbolismo, arquitectura ruinosa y herencia del arte gótico.",
       minRead: "min de lectura",
       issueLabel: "Cuaderno",
       readEssay: "Leer ensayo",
@@ -463,7 +463,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     archive: {
       title: "Permanent Collection",
       subtitle:
-        "Twenty-six works spanning five centuries. Explore freely by artistic movement, century, atmosphere, or dominant pigment.",
+        "Wander twenty-six canvases and etchings shaped by silence, grief, and stark light. Filter by era, movement, mood, or dominant pigment.",
       searchPlaceholder: "Search artwork, artist, or provenance...",
       allMovements: "All movements",
       allCenturies: "All centuries",
@@ -534,7 +534,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     exhibitions: {
       title: "Exhibition Halls",
       subtitle:
-        "Complimentary temporary exhibitions with instant editorial passes.",
+        "Temporary exhibitions curated by mood and symbolism. Explore each hall and reserve a complimentary editorial pass for your visit.",
       curatorLabel: "Curated by",
       hallLabel: "Hall",
       seatsLeft: "passes available",
@@ -565,7 +565,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     atelier: {
       title: "Private Atelier",
       subtitle:
-        "Your personal study cabinet. Collect favorite canvases and arrange thematic rooms at your own pace.",
+        "Your intimate chamber inside TENEBRAE. Arrange personal rooms and keep the canvases that stayed with you, ready whenever you return.",
       createBoard: "New private room",
       boardNamePlaceholder: "e.g. Shadows of the 17th Century",
       boardDescPlaceholder: "Short curatorial note (optional)",
@@ -584,7 +584,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     journal: {
       title: "Journal of Shadow",
       subtitle:
-        "Short monographs on baroque chiaroscuro, gothic architecture, symbolism, and dark surrealism.",
+        "Intimate essays on why shadow moves us more deeply than light—exploring technique, symbolism, ruined architecture, and the soul of gothic art.",
       minRead: "min read",
       issueLabel: "Issue",
       readEssay: "Read essay",
