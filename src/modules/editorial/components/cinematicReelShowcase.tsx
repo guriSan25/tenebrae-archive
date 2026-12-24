@@ -178,7 +178,7 @@ export function CinematicReelShowcase({ locale }: CinematicReelShowcaseProps) {
                 0{activeIndex + 1} / 0{reelFrames.length} ·{" "}
                 {isEs ? current.captionEs : current.captionEn}
               </p>
-              <p className="mt-1 font-display text-2xl font-normal text-[#f3ede4] transition-colors group-hover:text-gold sm:text-3xl">
+              <p className="mt-1 font-display text-xl font-normal text-[#f3ede4] transition-colors group-hover:text-gold sm:text-3xl">
                 {isEs ? current.titleEs : current.titleEn}
               </p>
             </motion.div>
@@ -191,8 +191,8 @@ export function CinematicReelShowcase({ locale }: CinematicReelShowcaseProps) {
         </div>
       </Link>
 
-      {/* HORIZONTAL FILMSTRIP SEQUENCE RIBBON BELOW */}
-      <div className="relative mt-4 grid grid-cols-6 gap-2.5">
+      {/* HORIZONTAL FILMSTRIP SEQUENCE RIBBON BELOW (3x2 touch grid on mobile, 6-frame strip on tablet+) */}
+      <div className="relative mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2.5">
         {reelFrames.map((frame, idx) => {
           const isActive = idx === activeIndex;
           return (

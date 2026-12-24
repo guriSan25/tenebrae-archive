@@ -155,7 +155,7 @@ export function EditorialDatePicker({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute bottom-[calc(100%+10px)] left-0 z-50 w-[290px] border border-gold/35 bg-[#090807]/98 p-4 shadow-[0_24px_65px_rgba(0,0,0,0.95)] backdrop-blur-xl"
+            className="absolute bottom-[calc(100%+10px)] left-0 z-50 w-[290px] max-w-[calc(100vw-3rem)] border border-gold/35 bg-[#090807]/98 p-4 shadow-[0_24px_65px_rgba(0,0,0,0.95)] backdrop-blur-xl"
           >
             {/* Month / Year Navigation */}
             <div className="flex items-center justify-between pb-3">

@@ -110,6 +110,7 @@ export function ArchiveFilterBar({
               onChange={(val) => setSort(val as ArtworkSort)}
               options={sortOptions}
               ariaLabel={dict.sortLabel}
+              align="right"
             />
           </div>
         </div>

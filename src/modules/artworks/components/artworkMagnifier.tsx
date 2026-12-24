@@ -34,7 +34,7 @@ export function ArtworkMagnifier({
       onMouseEnter={() => setActive(true)}
       onMouseLeave={() => setActive(false)}
       onMouseMove={handleMouseMove}
-      className="relative h-[70vh] min-h-[460px] w-full cursor-crosshair overflow-hidden bg-[#050505] lg:h-[calc(100vh-4rem)]"
+      className="relative h-[54dvh] min-h-[320px] w-full cursor-crosshair overflow-hidden bg-[#050505] sm:h-[66dvh] lg:h-[calc(100dvh-4rem)]"
     >
       {/* Subtle atmospheric color echo behind the canvas */}
       <div
@@ -81,9 +81,9 @@ export function ArtworkMagnifier({
         />
       )}
 
-      {/* Whisper-quiet hover hint that disappears while inspecting */}
+      {/* Whisper-quiet hover hint (desktop pointer only; hidden on touch mobile) */}
       <p
-        className={`pointer-events-none absolute bottom-5 left-6 z-10 flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.24em] text-[#f3ede4]/55 transition-opacity duration-300 ${
+        className={`pointer-events-none absolute bottom-5 left-6 z-10 hidden items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.24em] text-[#f3ede4]/55 transition-opacity duration-300 md:flex ${
           active ? "opacity-0" : "opacity-100"
         }`}
       >

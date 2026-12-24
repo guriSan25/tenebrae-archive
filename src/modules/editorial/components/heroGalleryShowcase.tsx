@@ -97,10 +97,10 @@ export function HeroGalleryShowcase({
   return (
     <section
       ref={stageRef}
-      className="relative h-[165vh] border-b border-border bg-background"
+      className="relative h-[148vh] sm:h-[165vh] border-b border-border bg-background"
     >
-      {/* Sticky Viewport Sanctuary Stage (Fits 100% Above the Fold Beneath Header) */}
-      <div className="sticky top-16 flex h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden">
+      {/* Sticky Viewport Sanctuary Stage (100dvh prevents iOS/Android address bar clipping) */}
+      <div className="sticky top-16 flex h-[calc(100dvh-4rem)] flex-col justify-between overflow-hidden">
         {/* Live 60fps Soft Nocturnal Halo, Drifting Mist & Floating Ash Motes */}
         <div
           aria-hidden="true"
@@ -144,7 +144,7 @@ export function HeroGalleryShowcase({
                 ? undefined
                 : { scale: canvasScale, y: canvasY }
             }
-            className="relative z-10 aspect-[1040/1320] h-[66vh] max-h-[710px] min-h-[360px] max-w-[88vw]"
+            className="relative z-10 aspect-[1040/1320] h-[44dvh] max-h-[420px] min-h-[250px] max-w-[82vw] sm:h-[58dvh] sm:max-h-[580px] lg:h-[66dvh] lg:max-h-[710px]"
           >
             <Image
               src="/images/sculptures/mater-dolorosa-hero.png"
@@ -321,7 +321,7 @@ export function HeroGalleryShowcase({
         </div>
 
         {/* BOTTOM WHISPER-QUIET TRANSLUCENT EDITORIAL BAR */}
-        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-6 px-6 pb-9 sm:flex-row sm:items-end sm:px-10 lg:px-12">
+        <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-4 px-5 pb-6 sm:flex-row sm:items-end sm:gap-6 sm:px-10 sm:pb-9 lg:px-12">
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

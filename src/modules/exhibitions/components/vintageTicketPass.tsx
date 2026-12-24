@@ -125,11 +125,11 @@ export function VintageTicketPass({
 
           {/* Structured Ticket Grid: Guest / Date / Time / Seats */}
           <div className="relative z-10 mt-6 grid grid-cols-3 gap-4 border-t border-border/60 pt-5">
-            <div className="col-span-2">
+            <div className="col-span-2 min-w-0">
               <span className="block font-mono text-[8.5px] uppercase tracking-[0.24em] text-muted">
                 {dict.visitorName}
               </span>
-              <strong className="mt-1 block font-display text-lg font-normal text-[#f3ede4]">
+              <strong className="mt-1 block break-words font-display text-lg font-normal text-[#f3ede4]">
                 {formattedVisitor}
               </strong>
             </div>

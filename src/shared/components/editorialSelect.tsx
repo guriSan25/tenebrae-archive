@@ -14,6 +14,7 @@ interface EditorialSelectProps {
   onChange: (nextValue: string) => void;
   options: EditorialSelectOption[];
   ariaLabel: string;
+  align?: "left" | "right";
 }
 
 export function EditorialSelect({
@@ -21,6 +22,7 @@ export function EditorialSelect({
   onChange,
   options,
   ariaLabel,
+  align = "left",
 }: EditorialSelectProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -76,7 +78,9 @@ export function EditorialSelect({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-0 top-[calc(100%+8px)] z-50 max-h-[380px] min-w-full w-max max-w-[320px] overflow-y-auto border border-border/80 bg-[#0b0a09]/98 py-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] backdrop-blur-xl"
+            className={`absolute ${
+              align === "right" ? "right-0" : "left-0"
+            } top-[calc(100%+8px)] z-50 max-h-[380px] min-w-full w-max max-w-[calc(100vw-3rem)] sm:max-w-[320px] overflow-y-auto border border-border/80 bg-[#0b0a09]/98 py-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] backdrop-blur-xl`}
           >
             {options.map((opt) => {
               const isSelected = opt.value === value;
