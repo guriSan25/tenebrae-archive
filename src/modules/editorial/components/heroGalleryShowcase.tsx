@@ -97,7 +97,7 @@ export function HeroGalleryShowcase({
   return (
     <section
       ref={stageRef}
-      className="relative h-[148vh] sm:h-[165vh] border-b border-border bg-background"
+      className="relative h-[126dvh] border-b border-border bg-background sm:h-[165vh]"
     >
       {/* Sticky Viewport Sanctuary Stage (100dvh prevents iOS/Android address bar clipping) */}
       <div className="sticky top-16 flex h-[calc(100dvh-4rem)] flex-col justify-between overflow-hidden">

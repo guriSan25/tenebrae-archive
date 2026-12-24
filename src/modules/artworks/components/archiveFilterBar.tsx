@@ -1,6 +1,7 @@
 "use client";
 
-import { RotateCcw, Search } from "lucide-react";
+import { useState } from "react";
+import { RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 import { motion } from "framer-motion";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
@@ -41,6 +42,8 @@ export function ArchiveFilterBar({
     setSort,
   } = useArtworksFilterStore();
 
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
   const movementOptions = [
     { value: "all", label: dict.allMovements },
     ...facets.movements.map((mov) => ({
@@ -65,27 +68,47 @@ export function ArchiveFilterBar({
   ];
 
   return (
-    <div className="space-y-5">
-      {/* Unified Floating Editorial Bar — Bespoke Obsidian Dropdowns */}
-      <div className="grid items-center gap-3 bg-surface/80 p-3 sm:p-3.5 lg:grid-cols-12 lg:gap-0">
-        {/* Search Input */}
-        <div className="relative lg:col-span-5 lg:pr-4">
-          <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gold/80"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={dict.searchPlaceholder}
-            aria-label={dict.searchPlaceholder}
-            className="h-10 w-full bg-transparent pl-9 pr-3 text-sm text-foreground placeholder:text-muted/75 focus:outline-none"
-          />
+    <div className="space-y-4 sm:space-y-5">
+      {/* Unified Floating Editorial Bar — Collapsible Filters on Mobile */}
+      <div className="grid items-center gap-3 bg-surface/80 p-2.5 sm:p-3.5 lg:grid-cols-12 lg:gap-0">
+        {/* Search Input + Mobile Filter Toggle */}
+        <div className="flex items-center gap-2 lg:col-span-5 lg:pr-4">
+          <div className="relative flex-1">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-gold/80"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={dict.searchPlaceholder}
+              aria-label={dict.searchPlaceholder}
+              className="h-10 w-full bg-transparent pl-9 pr-3 text-sm text-foreground placeholder:text-muted/75 focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            aria-expanded={mobileFiltersOpen}
+            className={`inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 border px-3 font-mono text-[9.5px] uppercase tracking-[0.2em] transition-colors lg:hidden ${
+              mobileFiltersOpen || hasActiveFilters
+                ? "border-gold/70 text-gold"
+                : "border-border/70 text-muted"
+            }`}
+          >
+            <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+            <span>{locale === "es" ? "Filtros" : "Filters"}</span>
+          </button>
         </div>
 
-        {/* Bespoke Animated Dropdowns (Zero Native Blue Select Menus) */}
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:col-span-7 lg:divide-x lg:divide-border/50">
+        {/* Bespoke Animated Dropdowns (Hidden until toggled on Mobile, always visible on Desktop) */}
+        <div
+          className={`${
+            mobileFiltersOpen ? "grid" : "hidden"
+          } grid-cols-1 gap-2 border-t border-border/50 pt-2 sm:grid-cols-3 lg:col-span-7 lg:grid lg:divide-x lg:divide-border/50 lg:border-t-0 lg:pt-0`}
+        >
           <div className="lg:px-2">
             <EditorialSelect
               value={movement}
@@ -116,8 +139,12 @@ export function ArchiveFilterBar({
         </div>
       </div>
 
-      {/* Quiet Second Row: Gliding Atmosphere Chips + Pigment Jewels + Count */}
-      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+      {/* Quiet Second Row: Horizontal Swipeable Atmospheres on Mobile + Pigments */}
+      <div
+        className={`${
+          mobileFiltersOpen ? "flex" : "hidden"
+        } flex-col justify-between gap-4 lg:flex lg:flex-row lg:items-center`}
+      >
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"

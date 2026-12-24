@@ -78,22 +78,26 @@ export function ArtworkCard({
         </div>
       </motion.div>
 
-      {/* Sober Museum Wall Placard (Clean Hierarchy, Zero Clutter) */}
-      <div className="mt-4 flex flex-col">
-        <div className="flex items-baseline justify-between gap-3">
+      {/* Sober Museum Wall Placard (Compact & Crisp on 2-Column Mobile) */}
+      <div className="mt-3 flex flex-col sm:mt-4">
+        <div className="flex items-baseline justify-between gap-2">
           <Link
             href={`/${locale}/archive/${artwork.slug}`}
-            className="font-display text-2xl font-normal leading-snug text-foreground transition-colors duration-300 group-hover:text-gold"
+            className="line-clamp-2 font-display text-lg font-normal leading-snug text-foreground transition-colors duration-300 group-hover:text-gold sm:text-2xl"
           >
             {artwork.title}
           </Link>
-          <span className="shrink-0 font-mono text-[10px] tracking-[0.18em] text-muted">
+          <span className="hidden shrink-0 font-mono text-[10px] tracking-[0.18em] text-muted sm:inline">
             {artwork.yearDisplay}
           </span>
         </div>
 
-        <p className="mt-1 text-xs text-muted">
-          {artwork.artist} · {dict.movements[artwork.movement] ?? artwork.movement}
+        <p className="mt-0.5 line-clamp-1 text-[11px] text-muted sm:mt-1 sm:text-xs">
+          {artwork.artist}
+          <span className="hidden sm:inline">
+            {" "}
+            · {dict.movements[artwork.movement] ?? artwork.movement}
+          </span>
         </p>
       </div>
     </motion.article>

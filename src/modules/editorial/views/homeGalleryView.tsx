@@ -81,7 +81,7 @@ export function HomeGalleryView({
       <SanctuaryManifesto locale={locale} />
 
       {/* ACT III: LIVING HORIZONTAL DARK-ART CINEMATIC REEL */}
-      <section className="relative overflow-hidden border-b border-border py-28 sm:py-36">
+      <section className="relative overflow-hidden border-b border-border py-16 sm:py-28 lg:py-36">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 flex select-none items-center justify-center"
@@ -129,20 +129,25 @@ export function HomeGalleryView({
         </div>
       </section>
 
-      {/* ACT IV: BROKEN-GRID ASYMMETRIC GALLERY WALL */}
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-10">
-        <MotionReveal className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
-          <h2 className="font-display text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
-            {isEs ? (
-              <>
-                Obras en <span className="italic text-gold">penumbra</span>
-              </>
-            ) : (
-              <>
-                Works in <span className="italic text-gold">shadow</span>
-              </>
-            )}
-          </h2>
+      {/* ACT IV: HORIZONTAL SWIPE CAROUSEL ON MOBILE + BROKEN-GRID ON DESKTOP */}
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+        <MotionReveal className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:pb-6">
+          <div className="flex items-baseline justify-between gap-4 sm:block">
+            <h2 className="font-display text-3xl font-normal tracking-tight text-foreground sm:text-5xl">
+              {isEs ? (
+                <>
+                  Obras en <span className="italic text-gold">penumbra</span>
+                </>
+              ) : (
+                <>
+                  Works in <span className="italic text-gold">shadow</span>
+                </>
+              )}
+            </h2>
+            <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted sm:hidden">
+              {isEs ? "Desliza →" : "Swipe →"}
+            </span>
+          </div>
           <Link
             href={`/${locale}/archive`}
             className="group inline-flex w-fit items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted transition-colors hover:text-gold"
@@ -155,11 +160,13 @@ export function HomeGalleryView({
           </Link>
         </MotionReveal>
 
-        <div className="mt-16 grid gap-x-9 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:mt-16 sm:grid sm:grid-cols-2 sm:gap-x-9 sm:gap-y-16 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {featuredArtworks.map((work, idx) => (
             <div
               key={work.slug}
-              className={idx % 3 === 1 ? "lg:translate-y-14" : ""}
+              className={`w-[72vw] shrink-0 snap-center sm:w-auto ${
+                idx % 3 === 1 ? "lg:translate-y-14" : ""
+              }`}
             >
               <ArtworkCard
                 artwork={work}
@@ -172,8 +179,8 @@ export function HomeGalleryView({
         </div>
       </section>
 
-      {/* ACT V: THE MASTERS BEHIND THE SHADOW */}
-      <section className="relative overflow-hidden border-y border-border bg-surface/40 py-28 sm:py-36">
+      {/* ACT V: THE MASTERS BEHIND THE SHADOW — SWIPE STRIP ON MOBILE */}
+      <section className="relative overflow-hidden border-y border-border bg-surface/40 py-16 sm:py-28 lg:py-36">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 select-none items-center justify-center"
@@ -184,8 +191,8 @@ export function HomeGalleryView({
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <MotionReveal className="mb-14 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
-            <h2 className="font-display text-4xl font-normal text-foreground sm:text-5xl">
+          <MotionReveal className="mb-10 flex flex-col justify-between gap-4 border-b border-border pb-5 sm:mb-14 sm:flex-row sm:items-end sm:pb-6">
+            <h2 className="font-display text-3xl font-normal text-foreground sm:text-5xl">
               {isEs ? (
                 <>
                   Voces que habitaron la{" "}
@@ -198,37 +205,44 @@ export function HomeGalleryView({
                 </>
               )}
             </h2>
-            <Link
-              href={`/${locale}/masters`}
-              className="group inline-flex w-fit items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted transition-colors hover:text-gold"
-            >
-              <span>
-                {isEs ? "Explorar monografías" : "Explore monographs"}
+            <div className="flex items-center justify-between gap-4">
+              <Link
+                href={`/${locale}/masters`}
+                className="group inline-flex w-fit items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted transition-colors hover:text-gold"
+              >
+                <span>
+                  {isEs ? "Explorar monografías" : "Explore monographs"}
+                </span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+              <span className="font-mono text-[9px] uppercase tracking-[0.22em] text-muted sm:hidden">
+                {isEs ? "Desliza →" : "Swipe →"}
               </span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+            </div>
           </MotionReveal>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
             {visionarySlices.map((artist, idx) => (
               <motion.div
                 key={artist.slug}
                 initial={
                   prefersReducedMotion
                     ? false
-                    : { opacity: 0, y: 28, filter: "blur(4px)" }
+                    : { opacity: 0, y: 24, filter: "blur(4px)" }
                 }
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
-                  duration: 0.75,
-                  delay: idx * 0.09,
+                  duration: 0.7,
+                  delay: idx * 0.08,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={idx % 2 === 1 ? "lg:mt-12" : ""}
+                className={`w-[68vw] shrink-0 snap-center sm:w-auto ${
+                  idx % 2 === 1 ? "lg:mt-12" : ""
+                }`}
               >
                 <Link
                   href={`/${locale}/masters`}
@@ -262,8 +276,8 @@ export function HomeGalleryView({
       </section>
 
       {/* ACT VI: SOBER CURATORIAL INDEX — EXHIBITIONS & JOURNAL */}
-      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10">
-        <div className="grid gap-16 lg:grid-cols-12">
+      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Exhibitions Editorial Ledger */}
           <MotionReveal className="lg:col-span-7">
             <div className="flex items-end justify-between border-b border-border pb-4">

@@ -65,7 +65,7 @@ export function ArchiveCatalogView({
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-16 lg:px-12">
       <header className="relative overflow-hidden pb-6 pt-2">
         <span
           aria-hidden="true"
@@ -106,12 +106,12 @@ export function ArchiveCatalogView({
         </div>
       )}
 
-      <div className="mt-12">
+      <div className="mt-8 sm:mt-12">
         {loading ? (
           <ArchiveGridSkeleton count={6} />
         ) : items.length === 0 ? (
-          <div className="border border-border bg-surface/40 p-14 text-center">
-            <h2 className="font-display text-3xl font-light text-foreground">
+          <div className="border border-border bg-surface/40 p-10 text-center sm:p-14">
+            <h2 className="font-display text-2xl font-light text-foreground sm:text-3xl">
               {dict.emptyTitle}
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm text-muted">
@@ -124,7 +124,7 @@ export function ArchiveCatalogView({
             </div>
           </div>
         ) : (
-          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3">
             {items.map((artwork, index) => (
               <ArtworkCard
                 key={artwork.slug}

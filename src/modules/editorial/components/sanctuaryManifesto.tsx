@@ -130,7 +130,7 @@ export function SanctuaryManifesto({ locale }: SanctuaryManifestoProps) {
     <section
       ref={sectionRef}
       id="sanctuary"
-      className="relative flex min-h-[60vh] items-center overflow-hidden border-b border-border py-20 sm:min-h-[78vh] sm:py-36"
+      className="relative flex min-h-[48vh] items-center overflow-hidden border-b border-border py-14 sm:min-h-[78vh] sm:py-36"
     >
       {/* Sculpture emerging progressively out of darkness on scroll */}
       <motion.div

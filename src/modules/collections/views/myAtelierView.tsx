@@ -424,7 +424,7 @@ export function MyAtelierView({
             </div>
           </div>
         ) : (
-          <div className="mt-10 grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:mt-10 sm:gap-x-9 sm:gap-y-14 lg:grid-cols-3">
             {displayedArtworks.map((work) => (
               <article
                 key={work.slug}

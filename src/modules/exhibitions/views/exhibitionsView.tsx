@@ -55,7 +55,7 @@ export function ExhibitionsView({
       </MotionReveal>
 
       {/* Borderless Flowing Asymmetric Exhibition Rhythm */}
-      <div className="mt-14 grid gap-x-14 gap-y-20 pb-10 md:grid-cols-2">
+      <div className="mt-10 grid gap-x-14 gap-y-12 pb-6 sm:mt-14 sm:gap-y-20 sm:pb-10 md:grid-cols-2">
         {items.map((exhibition, idx) => (
           <div
             key={exhibition.slug}

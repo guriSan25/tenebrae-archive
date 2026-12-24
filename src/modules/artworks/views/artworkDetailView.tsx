@@ -156,11 +156,11 @@ export function ArtworkDetailView({
 
       {/* Related Works in Dialogue */}
       {related.length > 0 && (
-        <section className="mx-auto max-w-7xl border-t border-border/70 px-6 py-20 sm:px-10 lg:px-12">
+        <section className="mx-auto max-w-7xl border-t border-border/70 px-5 py-14 sm:px-10 sm:py-20 lg:px-12">
           <h2 className="font-display text-3xl font-normal text-foreground sm:text-4xl">
             {dict.relatedWorks}
           </h2>
-          <div className="mt-10 grid gap-x-9 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:mt-10 sm:gap-x-9 sm:gap-y-14 lg:grid-cols-3">
             {related.map((item, idx) => (
               <ArtworkCard
                 key={item.slug}

@@ -173,8 +173,8 @@ export function EditorialJournalView({
           </MotionReveal>
         )}
 
-        {/* SECONDARY ESSAYS — DRAMATIC TALL COLLECTOR POSTER CARDS (3:4) */}
-        <div className="grid gap-9 md:grid-cols-3">
+        {/* SECONDARY ESSAYS — HORIZONTAL SWIPE POSTERS ON MOBILE, 3-COL ON DESKTOP */}
+        <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-9 md:overflow-visible md:px-0 md:pb-0">
           {secondaryEssays.map((essay, sIdx) => {
             const essayIdx = sIdx + 1;
             return (
@@ -183,17 +183,17 @@ export function EditorialJournalView({
                 initial={
                   prefersReducedMotion
                     ? false
-                    : { opacity: 0, y: 28, filter: "blur(4px)" }
+                    : { opacity: 0, y: 24, filter: "blur(4px)" }
                 }
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, amount: 0.14 }}
                 transition={{
-                  duration: 0.78,
-                  delay: sIdx * 0.1,
+                  duration: 0.72,
+                  delay: sIdx * 0.09,
                   ease: [0.16, 1, 0.3, 1],
                 }}
                 onClick={() => setSelectedIndex(essayIdx)}
-                className={`group relative cursor-pointer overflow-hidden bg-[#050505] transition-transform duration-500 ease-out hover:-translate-y-2 ${
+                className={`group relative w-[76vw] shrink-0 snap-center cursor-pointer overflow-hidden bg-[#050505] transition-transform duration-500 ease-out hover:-translate-y-2 md:w-auto ${
                   sIdx === 1 ? "md:translate-y-10" : ""
                 }`}
               >

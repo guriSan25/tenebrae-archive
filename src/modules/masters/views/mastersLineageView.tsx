@@ -121,7 +121,7 @@ export function MastersLineageView({
       {/* Borderless Flowing Editorial Grid with Fluid Layout Transitions */}
       <motion.div
         layout
-        className="mt-16 grid gap-x-14 gap-y-20 pb-10 md:grid-cols-2"
+        className="mt-10 grid gap-x-14 gap-y-12 pb-6 sm:mt-16 sm:gap-y-20 sm:pb-10 md:grid-cols-2"
       >
         <AnimatePresence mode="popLayout">
           {visibleMasters.map((master, idx) => {
