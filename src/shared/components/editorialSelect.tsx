@@ -76,7 +76,7 @@ export function EditorialSelect({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-64 min-w-[200px] overflow-y-auto border border-border/80 bg-[#0b0a09]/98 py-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] backdrop-blur-xl"
+            className="absolute left-0 top-[calc(100%+8px)] z-50 max-h-[380px] min-w-full w-max max-w-[320px] overflow-y-auto border border-border/80 bg-[#0b0a09]/98 py-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.92)] backdrop-blur-xl"
           >
             {options.map((opt) => {
               const isSelected = opt.value === value;
@@ -88,13 +88,13 @@ export function EditorialSelect({
                       onChange(opt.value);
                       setOpen(false);
                     }}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${
+                    className={`flex w-full cursor-pointer items-center justify-between gap-4 whitespace-nowrap px-4 py-2.5 text-left font-mono text-[10px] uppercase tracking-[0.18em] transition-colors ${
                       isSelected
                         ? "bg-surface-elevated text-gold"
                         : "text-muted hover:bg-surface-elevated/60 hover:text-foreground"
                     }`}
                   >
-                    <span className="truncate">{opt.label}</span>
+                    <span>{opt.label}</span>
                     {isSelected && (
                       <Check
                         className="h-3 w-3 shrink-0 text-gold"
