@@ -120,14 +120,7 @@ export function HeroGalleryShowcase({
           transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-lg"
         >
-          <p className="inline-flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.32em] text-gold">
-            <span className="h-[1px] w-5 bg-crimson" />
-            <span>
-              {isEs ? "Arte nacido de la penumbra" : "Art Born from Shadow"}
-            </span>
-          </p>
-
-          <h1 className="mt-3 font-display text-4xl font-normal leading-[1.06] tracking-tight text-foreground sm:text-5xl">
+          <h1 className="font-display text-4xl font-normal leading-[1.06] tracking-tight text-foreground sm:text-5xl">
             {dict.heroTitleLine1}{" "}
             <span className="italic text-gold">{dict.heroTitleLine2}</span>
           </h1>

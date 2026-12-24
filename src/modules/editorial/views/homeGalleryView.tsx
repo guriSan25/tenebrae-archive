@@ -110,10 +110,7 @@ export function HomeGalleryView({
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <MotionReveal className="max-w-xl">
-            <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-gold">
-              {isEs ? "I · El Manifiesto" : "I · The Manifesto"}
-            </p>
-            <p className="mt-6 font-display text-3xl font-normal leading-[1.24] tracking-tight text-foreground sm:text-4xl lg:text-[2.6rem]">
+            <p className="font-display text-3xl font-normal leading-[1.26] tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem]">
               {isEs ? (
                 <>
                   Tenebrae es un santuario para quienes encuentran belleza en la{" "}
@@ -157,10 +154,7 @@ export function HomeGalleryView({
 
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-10">
           <MotionReveal className="lg:col-span-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-gold">
-              {isEs ? "II · Contemplación" : "II · Contemplation"}
-            </p>
-            <h2 className="mt-4 font-display text-4xl font-normal leading-[1.1] text-foreground sm:text-5xl">
+            <h2 className="font-display text-4xl font-normal leading-[1.1] text-foreground sm:text-5xl">
               {isEs ? (
                 <>
                   Cada lienzo respira en su propia{" "}
@@ -210,22 +204,25 @@ export function HomeGalleryView({
 
       {/* ACT IV: BROKEN-GRID ASYMMETRIC GALLERY WALL */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32 lg:px-10">
-        <MotionReveal className="flex flex-col justify-between gap-4 border-b border-border pb-7 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-gold">
-              {isEs ? "III · Salas Destacadas" : "III · Featured Rooms"}
-            </p>
-            <h2 className="mt-2 font-display text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
-              {dict.home.featuredHeading}
-            </h2>
-          </div>
+        <MotionReveal className="flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+          <h2 className="font-display text-4xl font-normal tracking-tight text-foreground sm:text-5xl">
+            {isEs ? (
+              <>
+                Obras en <span className="italic text-gold">penumbra</span>
+              </>
+            ) : (
+              <>
+                Works in <span className="italic text-gold">shadow</span>
+              </>
+            )}
+          </h2>
           <Link
             href={`/${locale}/archive`}
-            className="group inline-flex w-fit items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-gold transition-colors hover:text-crimson"
+            className="group inline-flex w-fit items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted transition-colors hover:text-gold"
           >
             <span>{dict.home.viewFullArchive}</span>
             <ArrowUpRight
-              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
           </Link>
@@ -260,34 +257,29 @@ export function HomeGalleryView({
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <MotionReveal className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-gold">
-                {isEs ? "IV · Genealogía Pictórica" : "IV · Pictorial Lineage"}
-              </p>
-              <h2 className="mt-2 font-display text-4xl font-normal text-foreground sm:text-5xl">
-                {isEs ? (
-                  <>
-                    Voces que habitaron la{" "}
-                    <span className="italic text-gold">oscuridad</span>
-                  </>
-                ) : (
-                  <>
-                    Voices Who Inhabited the{" "}
-                    <span className="italic text-gold">Dark</span>
-                  </>
-                )}
-              </h2>
-            </div>
+          <MotionReveal className="mb-14 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+            <h2 className="font-display text-4xl font-normal text-foreground sm:text-5xl">
+              {isEs ? (
+                <>
+                  Voces que habitaron la{" "}
+                  <span className="italic text-gold">oscuridad</span>
+                </>
+              ) : (
+                <>
+                  Voices who inhabited the{" "}
+                  <span className="italic text-gold">dark</span>
+                </>
+              )}
+            </h2>
             <Link
               href={`/${locale}/masters`}
-              className="group inline-flex w-fit items-center gap-2 border-b border-gold pb-1 font-mono text-[11px] uppercase tracking-[0.24em] text-gold hover:text-crimson"
+              className="group inline-flex w-fit items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.24em] text-muted transition-colors hover:text-gold"
             >
               <span>
                 {isEs ? "Explorar monografías" : "Explore monographs"}
               </span>
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </Link>
@@ -324,20 +316,13 @@ export function HomeGalleryView({
                       sizes="(max-width: 768px) 100vw, 25vw"
                       className="object-cover grayscale contrast-125 brightness-75 transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0 group-hover:brightness-95"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent" />
 
-                    <span className="absolute left-4 top-4 font-mono text-[10px] tracking-[0.24em] text-gold">
-                      0{idx + 1}
-                    </span>
-
-                    <div className="absolute inset-x-4 bottom-5">
-                      <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-parchment/75">
-                        {isEs ? artist.metaEs : artist.metaEn}
-                      </p>
-                      <h3 className="mt-1.5 font-display text-2xl font-normal text-parchment transition-colors duration-300 group-hover:text-gold">
+                    <div className="absolute inset-x-5 bottom-5">
+                      <h3 className="font-display text-2xl font-normal text-parchment transition-colors duration-300 group-hover:text-gold">
                         {artist.name}
                       </h3>
-                      <p className="mt-1 font-display text-xs italic text-gold/90">
+                      <p className="mt-1 font-display text-xs italic text-parchment/80">
                         {isEs ? artist.roleEs : artist.roleEn}
                       </p>
                     </div>
@@ -349,23 +334,26 @@ export function HomeGalleryView({
         </div>
       </section>
 
-      {/* ACT VI: HAIRLINE CURATORIAL INDEX — EXHIBITIONS & JOURNAL */}
+      {/* ACT VI: SOBER CURATORIAL INDEX — EXHIBITIONS & JOURNAL */}
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10">
         <div className="grid gap-16 lg:grid-cols-12">
           {/* Exhibitions Editorial Ledger */}
           <MotionReveal className="lg:col-span-7">
             <div className="flex items-end justify-between border-b border-border pb-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
-                  {isEs ? "V · Programa de Salas" : "V · Exhibition Program"}
-                </p>
-                <h2 className="mt-1.5 font-display text-3xl font-normal text-foreground">
-                  {dict.home.exhibitionsHeading}
-                </h2>
-              </div>
+              <h2 className="font-display text-3xl font-normal text-foreground sm:text-4xl">
+                {isEs ? (
+                  <>
+                    Salas <span className="italic text-gold">abiertas</span>
+                  </>
+                ) : (
+                  <>
+                    Open <span className="italic text-gold">halls</span>
+                  </>
+                )}
+              </h2>
               <Link
                 href={`/${locale}/exhibitions`}
-                className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold hover:text-crimson"
+                className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted transition-colors hover:text-gold"
               >
                 {dict.home.viewAllExhibitions} ↗
               </Link>
@@ -376,20 +364,20 @@ export function HomeGalleryView({
                 <Link
                   key={exh.slug}
                   href={`/${locale}/exhibitions`}
-                  className="group flex flex-col justify-between gap-2 py-6 transition-colors sm:flex-row sm:items-center"
+                  className="group flex flex-col justify-between gap-3 py-6 transition-colors sm:flex-row sm:items-center"
                 >
                   <div>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
-                      {exh.code} · {exh.dateRange}
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                      {exh.dateRange}
                     </span>
-                    <h3 className="mt-1.5 font-display text-2xl font-normal text-foreground transition-all duration-300 group-hover:translate-x-2 group-hover:text-gold">
+                    <h3 className="mt-1.5 font-display text-2xl font-normal text-foreground transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-gold">
                       {exh.title}
                     </h3>
-                    <p className="mt-0.5 text-xs text-muted">
+                    <p className="mt-1 text-xs text-muted">
                       {exh.galleryHall}
                     </p>
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-crimson">
+                  <span className="shrink-0 font-mono text-[10.5px] uppercase tracking-[0.2em] text-gold transition-colors group-hover:text-foreground">
                     {exh.availableSeats} {dict.exhibitions.seatsLeft} →
                   </span>
                 </Link>
@@ -400,17 +388,20 @@ export function HomeGalleryView({
           {/* Journal Editorial Ledger */}
           <MotionReveal delay={0.1} className="lg:col-span-5">
             <div className="flex items-end justify-between border-b border-border pb-4">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gold">
-                  {isEs ? "VI · Ensayos" : "VI · Essays"}
-                </p>
-                <h2 className="mt-1.5 font-display text-3xl font-normal text-foreground">
-                  {dict.home.journalHeading}
-                </h2>
-              </div>
+              <h2 className="font-display text-3xl font-normal text-foreground sm:text-4xl">
+                {isEs ? (
+                  <>
+                    Bitácora <span className="italic text-gold">editorial</span>
+                  </>
+                ) : (
+                  <>
+                    Editorial <span className="italic text-gold">journal</span>
+                  </>
+                )}
+              </h2>
               <Link
                 href={`/${locale}/journal`}
-                className="font-mono text-[10px] uppercase tracking-[0.24em] text-gold hover:text-crimson"
+                className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted transition-colors hover:text-gold"
               >
                 {dict.home.readJournal} ↗
               </Link>
@@ -423,11 +414,9 @@ export function HomeGalleryView({
                   href={`/${locale}/journal`}
                   className="group block py-6"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                    <span className="text-gold">{essay.category}</span>
                     <span>
-                      {essay.issueNumber} · {essay.category}
-                    </span>
-                    <span className="text-muted">
                       {essay.readingTime} {dict.journal.minRead}
                     </span>
                   </div>

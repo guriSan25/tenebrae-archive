@@ -86,49 +86,20 @@ export function Navbar({ locale, dict }: NavbarProps) {
           scrolled ? "h-16" : "h-20"
         }`}
       >
-        {/* Sculptural TENEBRAE Gothic Crest & Wordmark */}
+        {/* Pure Typographic TENEBRAE Wordmark */}
         <Link
           href={`/${locale}`}
-          className="group flex items-center gap-3.5 text-foreground"
+          className="group inline-flex items-baseline text-foreground"
         >
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center border border-gold/45 bg-obsidian transition-colors duration-300 group-hover:border-gold">
-            <svg
-              viewBox="0 0 36 36"
-              aria-hidden="true"
-              className="h-7 w-7 text-gold transition-transform duration-500 group-hover:rotate-45"
-            >
-              <polygon
-                points="18,2 34,18 18,34 2,18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeOpacity="0.65"
-              />
-              <polygon
-                points="18,7 22,18 18,29 14,18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="0.9"
-                strokeOpacity="0.45"
-              />
-              <circle cx="18" cy="18" r="2.2" fill="#9E2428" />
-            </svg>
-          </span>
-
-          <span className="flex flex-col leading-none">
-            <span className="font-gothic text-lg font-bold tracking-[0.22em] text-foreground transition-colors duration-300 group-hover:text-gold sm:text-xl">
-              TENEBRAE
-            </span>
-            <span className="mt-1 hidden font-mono text-[8.5px] uppercase tracking-[0.34em] text-muted sm:block">
-              {locale === "es" ? "Santuario de Arte" : "House of Shadow"}
-            </span>
+          <span className="font-gothic text-xl font-bold tracking-[0.26em] text-foreground transition-colors duration-300 group-hover:text-gold sm:text-2xl">
+            TENEBRAE
           </span>
         </Link>
 
-        {/* Centered Museum Gallery Navigation with Gliding Gold Indicator */}
+        {/* Centered Sober Editorial Navigation with Gliding Gold Indicator */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-8 lg:flex"
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -137,18 +108,15 @@ export function Navbar({ locale, dict }: NavbarProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`group relative inline-flex items-baseline gap-1.5 py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                className={`group relative inline-flex items-center gap-1.5 py-2 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors duration-300 ${
                   active
                     ? "text-foreground"
                     : "text-muted hover:text-foreground"
                 }`}
               >
-                <span className="text-[9px] text-gold/70 transition-colors group-hover:text-gold">
-                  {item.roman}
-                </span>
                 {isAtelier && (
                   <Bookmark
-                    className="h-3 w-3 self-center text-crimson"
+                    className="h-3 w-3 text-crimson"
                     aria-hidden="true"
                   />
                 )}

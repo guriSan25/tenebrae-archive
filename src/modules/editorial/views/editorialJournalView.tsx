@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { BookOpen, Clock, X } from "lucide-react";
+import { X } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
-import { EditorialBadge } from "@/shared/components/editorialBadge";
 import { MotionReveal } from "@/shared/components/motionReveal";
 import type { EssayDto } from "../model/editorialTypes";
 import { formatEssayDate } from "../utils/formatEssayDate";
@@ -25,17 +24,14 @@ export function EditorialJournalView({
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
-      <MotionReveal className="relative overflow-hidden border-b border-border pb-12 pt-4">
+      <MotionReveal className="relative overflow-hidden border-b border-border pb-10 pt-2">
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none font-gothic text-[16vw] leading-[0.85] tracking-[0.08em] text-foreground/[0.045] sm:text-[11vw] lg:text-[8.5rem] absolute -top-2 right-0"
+          className="pointer-events-none select-none font-gothic text-[15vw] leading-[0.85] tracking-[0.08em] text-foreground/[0.04] sm:text-[10vw] lg:text-[8rem] absolute -top-2 right-0"
         >
           {locale === "es" ? "Bitácora" : "Journal"}
         </span>
-        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-gold">
-          TENEBRAE · {locale === "es" ? "ENSAYOS & MONOGRAFÍAS" : "ESSAYS & MONOGRAPHS"}
-        </p>
-        <h1 className="relative mt-4 font-display text-4xl font-light tracking-tight text-foreground sm:text-6xl">
+        <h1 className="relative font-display text-4xl font-normal tracking-tight text-foreground sm:text-6xl">
           {dict.title}
         </h1>
         <p className="relative mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
@@ -43,55 +39,54 @@ export function EditorialJournalView({
         </p>
       </MotionReveal>
 
-      <div className="mt-12 grid gap-10 md:grid-cols-2">
+      <div className="mt-14 grid gap-x-12 gap-y-16 md:grid-cols-2">
         {essays.map((essay, idx) => (
-          <MotionReveal key={essay.slug} delay={idx * 0.08}>
-            <article className="group flex h-full flex-col overflow-hidden border border-border bg-surface/35 transition-colors duration-500 hover:border-gold/55">
-              <div className="relative h-64 w-full overflow-hidden bg-[#050505]">
+          <MotionReveal key={essay.slug} delay={idx * 0.07}>
+            <article className="group flex h-full flex-col">
+              <button
+                type="button"
+                onClick={() => setSelected(essay)}
+                className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border border-border/80 bg-[#050505] text-left transition-colors duration-500 group-hover:border-gold/55"
+              >
                 <Image
                   src={essay.coverImage}
                   alt={essay.title}
                   fill
                   unoptimized
                   sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover grayscale-[35%] transition-all duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
+                  className="object-cover grayscale-[35%] transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                 />
-                <div className="absolute left-4 top-4">
-                  <EditorialBadge variant="gold">
-                    {essay.issueNumber}
-                  </EditorialBadge>
-                </div>
-              </div>
+              </button>
 
-              <div className="flex flex-1 flex-col justify-between p-7">
+              <div className="mt-5 flex flex-1 flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                    <span>{essay.category}</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3 text-gold" aria-hidden="true" />
-                      {essay.readingTime} {dict.minRead}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3 font-display text-3xl font-light leading-snug text-foreground transition-colors group-hover:text-gold">
-                    {essay.title}
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                    {essay.issueNumber} · {essay.category}
+                  </p>
+                  <h2 className="mt-2 font-display text-3xl font-normal leading-snug text-foreground transition-colors group-hover:text-gold">
+                    <button
+                      type="button"
+                      onClick={() => setSelected(essay)}
+                      className="cursor-pointer text-left"
+                    >
+                      {essay.title}
+                    </button>
                   </h2>
-                  <p className="mt-3 text-xs leading-relaxed text-muted sm:text-sm">
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
                     {essay.excerpt}
                   </p>
                 </div>
 
-                <div className="mt-7 flex items-center justify-between border-t border-border pt-5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                    {formatEssayDate(essay.publishedDate, locale)}
+                <div className="mt-6 flex items-center justify-between border-t border-border/70 pt-4">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+                    {essay.readingTime} {dict.minRead}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelected(essay)}
-                    className="inline-flex cursor-pointer items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-gold transition-colors hover:text-crimson"
+                    className="cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.22em] text-foreground transition-colors hover:text-gold"
                   >
-                    <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{dict.readEssay}</span>
+                    {dict.readEssay} →
                   </button>
                 </div>
               </div>
@@ -126,7 +121,7 @@ export function EditorialJournalView({
               {selected.issueNumber} · {selected.category} ·{" "}
               {formatEssayDate(selected.publishedDate, locale)}
             </p>
-            <h2 className="mt-4 font-display text-3xl font-light leading-tight text-foreground sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-normal leading-tight text-foreground sm:text-4xl">
               {selected.title}
             </h2>
 

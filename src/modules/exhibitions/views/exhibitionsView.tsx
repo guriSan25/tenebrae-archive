@@ -39,17 +39,14 @@ export function ExhibitionsView({
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-12">
-      <MotionReveal className="relative overflow-hidden border-b border-border pb-12 pt-4">
+      <MotionReveal className="relative overflow-hidden border-b border-border pb-10 pt-2">
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none font-gothic text-[16vw] leading-[0.85] tracking-[0.08em] text-foreground/[0.045] sm:text-[11vw] lg:text-[8.5rem] absolute -top-2 right-0"
+          className="pointer-events-none select-none font-gothic text-[15vw] leading-[0.85] tracking-[0.08em] text-foreground/[0.04] sm:text-[10vw] lg:text-[8rem] absolute -top-2 right-0"
         >
           {locale === "es" ? "Salas" : "Halls"}
         </span>
-        <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-gold">
-          TENEBRAE · {locale === "es" ? "PROGRAMA CURATORIAL" : "CURATORIAL PROGRAM"}
-        </p>
-        <h1 className="relative mt-4 font-display text-4xl font-light tracking-tight text-foreground sm:text-6xl">
+        <h1 className="relative font-display text-4xl font-normal tracking-tight text-foreground sm:text-6xl">
           {dict.title}
         </h1>
         <p className="relative mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">

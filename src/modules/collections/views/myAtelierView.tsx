@@ -6,7 +6,6 @@ import { Bookmark, FolderHeart, Trash2 } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import type { ArtworkDto } from "@/modules/artworks/model/artworkTypes";
-import { EditorialBadge } from "@/shared/components/editorialBadge";
 import { EditorialButton } from "@/shared/components/editorialButton";
 import { MotionReveal } from "@/shared/components/motionReveal";
 import { CreateBoardForm } from "../components/createBoardForm";
@@ -46,8 +45,7 @@ export function MyAtelierView({
           Atelier
         </span>
         <div className="relative max-w-2xl">
-          <EditorialBadge variant="gold">{dict.atelier.syncStatus}</EditorialBadge>
-          <h1 className="mt-4 font-display text-4xl font-light tracking-tight text-foreground sm:text-6xl">
+          <h1 className="font-display text-4xl font-normal tracking-tight text-foreground sm:text-6xl">
             {dict.atelier.title}
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
