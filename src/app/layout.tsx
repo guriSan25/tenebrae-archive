@@ -1,39 +1,41 @@
 import type { Metadata } from "next";
 import {
-  Cormorant_Garamond,
-  JetBrains_Mono,
-  Plus_Jakarta_Sans,
-  UnifrakturMaguntia,
+  Bodoni_Moda,
+  Cinzel,
+  Cinzel_Decorative,
+  Instrument_Sans,
 } from "next/font/google";
 import type { ReactNode } from "react";
 import { ThemeProvider } from "@/shared/components/themeProvider";
 import { ToastViewport } from "@/shared/components/toastViewport";
 import "./globals.css";
 
-const gothic = UnifrakturMaguntia({
+const cinzelDecorative = Cinzel_Decorative({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "700"],
   variable: "--font-gothic",
   display: "swap",
 });
 
-const cormorant = Cormorant_Garamond({
+const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-bodoni",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -44,11 +46,11 @@ const siteUrl = (
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "NOCTURNE — Global Archive of Gothic & Deep Art",
+    default: "TENEBRAE — Museo Digital de Arte Gótico & Claroscuro",
     template: "%s",
   },
   description:
-    "Bilingual vintage curatorial gallery and archive dedicated to gothic painting, chiaroscuro, and dark surrealism.",
+    "Santuario curatorial bilingüe dedicado al arte gótico, el claroscuro, el simbolismo y la pintura profunda universal.",
   robots: { index: true, follow: true },
 };
 
@@ -57,7 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${gothic.variable} ${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${cinzelDecorative.variable} ${bodoniModa.variable} ${instrumentSans.variable} ${cinzel.variable}`}
     >
       <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-crimson selection:text-[#faf6ee]">
         <ThemeProvider>

@@ -18,7 +18,7 @@ export default function NotFoundPage() {
         className="mt-8 inline-flex h-11 items-center gap-2 rounded-full border border-gold/50 bg-surface px-6 font-mono text-xs font-semibold text-gold transition-colors hover:border-crimson hover:bg-crimson hover:text-[#faf6ee]"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>Regresar a NOCTURNE</span>
+        <span>Regresar a TENEBRAE</span>
       </Link>
     </div>
   );

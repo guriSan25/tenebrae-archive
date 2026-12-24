@@ -3,10 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-gothic: var(--font-gothic), "UnifrakturMaguntia", Georgia, serif;
-  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-gothic: var(--font-gothic), "Cinzel Decorative", Georgia, serif;
+  --font-display: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --font-sans: var(--font-instrument), "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-cinzel), "Cinzel", Georgia, serif;
 
   --color-background: var(--bg);
   --color-foreground: var(--fg);

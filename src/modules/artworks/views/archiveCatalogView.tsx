@@ -69,12 +69,12 @@ export function ArchiveCatalogView({
       <header className="relative overflow-hidden border-b border-border pb-12 pt-4">
         <span
           aria-hidden="true"
-          className="pointer-events-none select-none font-gothic text-[20vw] leading-[0.8] text-foreground/[0.04] sm:text-[13vw] lg:text-[10rem] absolute -top-4 right-0"
+          className="pointer-events-none select-none font-gothic text-[16vw] leading-[0.85] tracking-[0.08em] text-foreground/[0.045] sm:text-[11vw] lg:text-[8.5rem] absolute -top-2 right-0"
         >
-          {locale === "es" ? "Archivo" : "Archive"}
+          {locale === "es" ? "Colección" : "Collection"}
         </span>
         <p className="font-mono text-[10px] uppercase tracking-[0.35em] text-gold">
-          NOCTURNE · {locale === "es" ? "CATÁLOGO PERMANENTE" : "PERMANENT CATALOGUE"}
+          TENEBRAE · {locale === "es" ? "CATÁLOGO PERMANENTE" : "PERMANENT CATALOGUE"}
         </p>
         <h1 className="relative mt-4 font-display text-4xl font-light tracking-tight text-foreground sm:text-6xl">
           {dict.title}

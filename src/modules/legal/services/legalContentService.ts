@@ -11,7 +11,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "1. Responsable y finalidad demostrativa",
           paragraphs: [
-            "NOCTURNE es un proyecto cultural, educativo y demostrativo de ingeniería de software. No comercializamos obras de arte, no procesamos pagos reales ni vendemos información personal.",
+            "TENEBRAE es un proyecto cultural, educativo y demostrativo de ingeniería de software. No comercializamos obras de arte, no procesamos pagos reales ni vendemos información personal.",
           ],
         },
         {
@@ -41,7 +41,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "1. Purpose & Demonstrative Scope",
           paragraphs: [
-            "NOCTURNE is an educational, cultural, and software engineering showcase. We do not sell artworks, process financial payments, or monetize personal data.",
+            "TENEBRAE is an educational, cultural, and software engineering showcase. We do not sell artworks, process financial payments, or monetize personal data.",
           ],
         },
         {
@@ -73,7 +73,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "1. Naturaleza no comercial",
           paragraphs: [
-            "NOCTURNE no está afiliado, patrocinado ni avalado oficialmente por los museos de origen citados. Las exposiciones temporales y boletos vintage emitidos son estrictamente ilustrativos y gratuitos.",
+            "TENEBRAE no está afiliado, patrocinado ni avalado oficialmente por los museos de origen citados. Las exposiciones temporales y boletos vintage emitidos son estrictamente ilustrativos y gratuitos.",
           ],
         },
         {
@@ -98,7 +98,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "1. Non-Commercial Showcase",
           paragraphs: [
-            "NOCTURNE is not officially affiliated with, endorsed by, or sponsored by source museums. Exhibitions and vintage passes issued by the application are strictly demonstrative and free of charge.",
+            "TENEBRAE is not officially affiliated with, endorsed by, or sponsored by source museums. Exhibitions and vintage passes issued by the application are strictly demonstrative and free of charge.",
           ],
         },
         {
@@ -162,7 +162,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "3. Zero Advertising Trackers",
           paragraphs: [
-            "NOCTURNE loads zero third-party ad cookies or cross-site behavioral tracking scripts.",
+            "TENEBRAE loads zero third-party ad cookies or cross-site behavioral tracking scripts.",
           ],
         },
       ],
@@ -177,7 +177,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "1. Obras históricas en Dominio Público (CC0 1.0) y Estudios Originales",
           paragraphs: [
-            "NOCTURNE combina dos fuentes 100% libres de derechos de terceros: (a) reproducciones históricas verificadas bajo CC0 1.0 Universal Public Domain Dedication de The Art Institute of Chicago, y (b) estudios pictóricos originales creados exclusivamente para NOCTURNE inspirados en el surrealismo oscuro y el neo-gótico.",
+            "TENEBRAE combina dos fuentes 100% libres de derechos de terceros: (a) reproducciones históricas verificadas bajo CC0 1.0 Universal Public Domain Dedication de The Art Institute of Chicago, y (b) estudios pictóricos originales creados exclusivamente para TENEBRAE inspirados en el surrealismo oscuro y el neo-gótico.",
           ],
           bullets: [
             "Cada obra histórica incluye autor, fecha, técnica, dimensiones y enlace directo al registro oficial del museo.",
@@ -200,7 +200,7 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         {
           heading: "1. Verified Public Domain Works (CC0 1.0) & Original Studies",
           paragraphs: [
-            "NOCTURNE pairs two copyright-safe sources: (a) historical paintings verified under The Art Institute of Chicago CC0 1.0 Open Access program, and (b) original digital oil studies created exclusively for NOCTURNE inspired by dark surrealism and neo-gothic aesthetics.",
+            "TENEBRAE pairs two copyright-safe sources: (a) historical paintings verified under The Art Institute of Chicago CC0 1.0 Open Access program, and (b) original digital oil studies created exclusively for TENEBRAE inspired by dark surrealism and neo-gothic aesthetics.",
           ],
           bullets: [
             "Every historical work includes artist, date, medium, dimensions, and a direct link to the museum's official catalogue entry.",
