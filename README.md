@@ -4,6 +4,12 @@
   <br />
 
   <p>
+    <a href="https://tenebrae-gallery.up.railway.app/es">
+      <img src="https://img.shields.io/badge/EXPLORAR_EN_VIVO-tenebrae--gallery.up.railway.app-D2B068?style=for-the-badge&logo=railway&logoColor=050505" alt="Explorar TENEBRAE en vivo" />
+    </a>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/badge/Next.js_15-App_Router-050505?style=for-the-badge&logo=nextdotjs&logoColor=F3EDE4" alt="Next.js 15" />
     <img src="https://img.shields.io/badge/TypeScript-Strict-050505?style=for-the-badge&logo=typescript&logoColor=D2B068" alt="TypeScript" />
     <img src="https://img.shields.io/badge/Tailwind_CSS-v4-050505?style=for-the-badge&logo=tailwindcss&logoColor=D2B068" alt="Tailwind CSS v4" />
@@ -162,13 +168,14 @@ npm run dev
 
 Abre `http://localhost:3000/es` o `http://localhost:3000/en`.
 
-### Despliegue en Railway
-El repositorio incluye [`railway.json`](./railway.json) y `.github/workflows/ci.yml`:
-1. Crea un nuevo proyecto en **Railway** desde este repositorio y añade un servicio **PostgreSQL**.
+### Despliegue en Producción (Railway)
+Desplegado en vivo en **[tenebrae-gallery.up.railway.app](https://tenebrae-gallery.up.railway.app/es)** con [`railway.json`](./railway.json) y `.github/workflows/ci.yml`:
+1. Crea un proyecto en **Railway** desde este repositorio y añade un servicio **PostgreSQL**.
 2. Configura las variables de entorno en el servicio web:
-   - `DATABASE_URL` → referencia directa a tu servicio PostgreSQL de Railway.
-   - `NEXT_PUBLIC_SITE_URL` → dominio público asignado por Railway.
-3. En el comando de despliegue inicial (o consola de Railway), ejecuta `npm run db:setup` una vez para poblar la base de datos.
+   - `DATABASE_URL` → `${{Postgres.DATABASE_URL}}`
+   - `NEXT_PUBLIC_SITE_URL` → `https://tenebrae-gallery.up.railway.app`
+   - `PORT` → `3000`
+3. El script [`scripts/startProduction.mjs`](./scripts/startProduction.mjs) sincroniza automáticamente el esquema con Prisma, ejecuta el seed inicial con reintentos y levanta Next.js en `0.0.0.0:$PORT`.
 
 ### Verificación de Calidad
 
