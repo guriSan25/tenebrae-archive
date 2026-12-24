@@ -164,6 +164,7 @@ export function ReservationModal({
               {issuedTicket ? (
                 <VintageTicketPass
                   ticket={issuedTicket}
+                  coverImagePath={activeExhibition.coverImagePath}
                   dict={dict}
                   onClose={closeModal}
                 />
