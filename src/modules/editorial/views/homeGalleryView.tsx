@@ -1,14 +1,8 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
@@ -19,6 +13,7 @@ import { MotionReveal } from "@/shared/components/motionReveal";
 import type { EssayDto } from "../model/editorialTypes";
 import { CinematicReelShowcase } from "../components/cinematicReelShowcase";
 import { HeroGalleryShowcase } from "../components/heroGalleryShowcase";
+import { SanctuaryManifesto } from "../components/sanctuaryManifesto";
 
 interface HomeGalleryViewProps {
   locale: Locale;
@@ -77,74 +72,13 @@ export function HomeGalleryView({
   const prefersReducedMotion = useReducedMotion();
   const isEs = locale === "es";
 
-  const sanctuaryRef = useRef<HTMLElement>(null);
-  const { scrollYProgress: sanctuaryProgress } = useScroll({
-    target: sanctuaryRef,
-    offset: ["start end", "end start"],
-  });
-  const closeupY = useTransform(sanctuaryProgress, [0, 1], [30, -30]);
-  const closeupScale = useTransform(sanctuaryProgress, [0, 1], [1.02, 1.09]);
-
   return (
     <div className="bg-background">
       {/* ACT I: FULL-VIEWPORT MONUMENTAL GOTHIC HERO */}
       <HeroGalleryShowcase locale={locale} dict={dict.home} />
 
-      {/* ACT II: MANIFESTO + CHIAROSCURO SCULPTURE CLOSE-UP */}
-      <section
-        ref={sanctuaryRef}
-        id="sanctuary"
-        className="relative overflow-hidden border-b border-border py-28 sm:py-36"
-      >
-        <motion.div
-          aria-hidden="true"
-          style={
-            prefersReducedMotion
-              ? undefined
-              : { y: closeupY, scale: closeupScale }
-          }
-          className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-55 lg:w-[66%] lg:opacity-90"
-        >
-          <Image
-            src="/images/sculptures/statue-closeup.png"
-            alt=""
-            fill
-            unoptimized
-            sizes="70vw"
-            className="statue-mask-radial object-cover object-right"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/72 to-transparent" />
-        </motion.div>
-
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <MotionReveal className="max-w-xl">
-            <p className="font-display text-3xl font-normal leading-[1.26] tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem]">
-              {isEs ? (
-                <>
-                  Tenebrae es un santuario para quienes encuentran belleza en la{" "}
-                  <span className="italic text-gold">penumbra</span>, en la
-                  arquitectura del silencio y en la profundidad emocional del
-                  arte gótico.
-                </>
-              ) : (
-                <>
-                  Tenebrae is a sanctuary for those who find beauty in{" "}
-                  <span className="italic text-gold">stillness</span>, in the
-                  weight of marble shadow, and in the emotional gravity of
-                  gothic painting.
-                </>
-              )}
-            </p>
-            <div className="mt-9 flex flex-wrap items-center gap-6 font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
-              <span>XXVI {isEs ? "Obras" : "Works"}</span>
-              <span className="h-3 w-[1px] bg-border" />
-              <span>{isEs ? "Cinco Siglos" : "Five Centuries"}</span>
-              <span className="h-3 w-[1px] bg-border" />
-              <span>1577 — 2026</span>
-            </div>
-          </MotionReveal>
-        </div>
-      </section>
+      {/* ACT II: SCROLL-ILLUMINATED MEANING OF TENEBRAE + INTERACTIVE PILLARS */}
+      <SanctuaryManifesto locale={locale} />
 
       {/* ACT III: LIVING HORIZONTAL DARK-ART CINEMATIC REEL */}
       <section className="relative overflow-hidden border-b border-border py-28 sm:py-36">
