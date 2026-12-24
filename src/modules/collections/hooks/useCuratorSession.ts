@@ -10,8 +10,14 @@ import { useCollectionsStore } from "../store/useCollectionsStore";
 import { getOrCreateSessionToken } from "../utils/sessionToken";
 
 export function useCuratorSession() {
-  const { savedSlugs, boards, addBoard, removeBoard, toggleSavedArtwork } =
-    useCollectionsStore();
+  const {
+    savedSlugs,
+    boards,
+    addBoard,
+    removeBoard,
+    toggleSavedArtwork,
+    assignArtworkToBoard,
+  } = useCollectionsStore();
   const pushToast = useToastStore((s) => s.pushToast);
   const [creating, setCreating] = useState(false);
 
@@ -69,5 +75,6 @@ export function useCuratorSession() {
     createBoard,
     deleteBoard,
     toggleSavedArtwork,
+    assignArtworkToBoard,
   };
 }
