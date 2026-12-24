@@ -175,13 +175,13 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         "Compromiso riguroso con el Dominio Público y la trazabilidad académica de cada pintura exhibida.",
       sections: [
         {
-          heading: "1. Obras verificadas en Dominio Público (CC0 1.0)",
+          heading: "1. Obras históricas en Dominio Público (CC0 1.0) y Estudios Originales",
           paragraphs: [
-            "Todas las reproducciones pictóricas del catálogo provienen del programa Open Access (CC0 1.0 Universal Public Domain Dedication) de The Art Institute of Chicago.",
+            "NOCTURNE combina dos fuentes 100% libres de derechos de terceros: (a) reproducciones históricas verificadas bajo CC0 1.0 Universal Public Domain Dedication de The Art Institute of Chicago, y (b) estudios pictóricos originales creados exclusivamente para NOCTURNE inspirados en el surrealismo oscuro y el neo-gótico.",
           ],
           bullets: [
-            "Cada ficha incluye autor, fecha, técnica, dimensiones y enlace directo al registro oficial del museo.",
-            "Ninguna obra contemporánea sujeta a derechos de autor vigentes es alojada o reproducida en el archivo.",
+            "Cada obra histórica incluye autor, fecha, técnica, dimensiones y enlace directo al registro oficial del museo.",
+            "Las menciones críticas a artistas modernos o contemporáneos (como Zdzisław Beksiński o Suguru Tanaka) son exclusivamente textuales y editoriales; nunca se alojan ni reproducen obras protegidas por derechos de autor vigentes.",
           ],
         },
         {
@@ -198,13 +198,13 @@ const legalDocs: Record<LegalDocKey, Record<Locale, LegalDocumentContent>> = {
         "Strict commitment to Public Domain compliance and scholarly provenance for every exhibited artwork.",
       sections: [
         {
-          heading: "1. Verified Public Domain Works (CC0 1.0)",
+          heading: "1. Verified Public Domain Works (CC0 1.0) & Original Studies",
           paragraphs: [
-            "All historical paintings displayed in NOCTURNE are sourced from The Art Institute of Chicago Open Access program under the CC0 1.0 Universal Public Domain Dedication.",
+            "NOCTURNE pairs two copyright-safe sources: (a) historical paintings verified under The Art Institute of Chicago CC0 1.0 Open Access program, and (b) original digital oil studies created exclusively for NOCTURNE inspired by dark surrealism and neo-gothic aesthetics.",
           ],
           bullets: [
-            "Every artwork detail page provides artist, date, medium, dimensions, and a direct link to the museum's official catalogue entry.",
-            "No copyright-restricted contemporary works are hosted or reproduced.",
+            "Every historical work includes artist, date, medium, dimensions, and a direct link to the museum's official catalogue entry.",
+            "Editorial references to modern or living artists (such as Zdzisław Beksiński or Suguru Tanaka) are strictly critical commentary—no copyright-protected works are ever hosted or reproduced.",
           ],
         },
         {

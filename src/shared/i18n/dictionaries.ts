@@ -285,6 +285,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       curatorialNote: "Lectura curatorial",
       relatedWorks: "Obras en diálogo",
       movements: {
+        darkSurrealism: "Surrealismo Oscuro & Neo-Gótico",
         chiaroscuro: "Claroscuro & Barroco",
         gothic: "Gótico & Prerrafaelismo",
         symbolism: "Simbolismo & Onirismo",
@@ -510,6 +511,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
       curatorialNote: "Curatorial reading",
       relatedWorks: "Works in dialogue",
       movements: {
+        darkSurrealism: "Dark Surrealism & Neo-Gothic",
         chiaroscuro: "Chiaroscuro & Baroque",
         gothic: "Gothic & Pre-Raphaelite",
         symbolism: "Symbolism & Dream",

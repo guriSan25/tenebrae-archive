@@ -33,6 +33,7 @@ export function formatCenturyLabel(century: string, locale: "es" | "en"): string
     "18th": "Siglo XVIII",
     "19th": "Siglo XIX",
     "20th": "Siglo XX",
+    "21st": "Siglo XXI (Estudios)",
   };
   const mapEn: Record<string, string> = {
     "16th": "16th Century",
@@ -40,6 +41,7 @@ export function formatCenturyLabel(century: string, locale: "es" | "en"): string
     "18th": "18th Century",
     "19th": "19th Century",
     "20th": "20th Century",
+    "21st": "21st Century (Studies)",
   };
   return locale === "es"
     ? (mapEs[century] ?? century)

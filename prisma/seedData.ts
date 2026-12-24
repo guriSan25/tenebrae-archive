@@ -67,6 +67,270 @@ export interface SeedEssayRecord {
 
 export const seedArtworks: SeedArtworkRecord[] = [
   {
+    slug: "nocturne-cathedral-ash",
+    catalogueCode: "NOC-2026-01",
+    titleEs: "Catedral de Ceniza",
+    titleEn: "Cathedral of Ash",
+    artist: "NOCTURNE Atelier (Estudio Original)",
+    artistNationality: "Global Digital Study",
+    yearDisplay: "2026",
+    yearSort: 2026,
+    century: "21st",
+    movement: "darkSurrealism",
+    mood: "solemn",
+    mediumEs: "Estudio pictórico digital · Textura de óleo y craquelado",
+    mediumEn: "Original digital oil study · Impasto & craquelure finish",
+    dimensions: "Estudio Digital · 3:4",
+    museum: "NOCTURNE Original Studies",
+    originRegion: "Global",
+    dominantColorHex: "#7A5B3A",
+    dominantColorKey: "sepia",
+    orientation: "portrait",
+    imagePath: "/images/artworks/nocturne-cathedral-ash.jpg",
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    license: "Original NOCTURNE Study (CC0)",
+    summaryEs:
+      "Catedral gótica monumental erosionada en piedra y bronce sobre un valle de ceniza bajo un crepúsculo carmesí, inspirada en la tradición del surrealismo oscuro europeo.",
+    summaryEn:
+      "A monumental weathered gothic cathedral rising from an ash valley beneath a bruised crimson twilight—an original study inspired by European dark surrealism.",
+    curatorialNoteEs:
+      "Estudio original creado exclusivamente para NOCTURNE en diálogo con la monumentalidad arquitectónica y desolada del surrealismo oscuro contemporáneo (evocando la atmósfera de Zdzisław Beksiński sin reproducir obra ajena).",
+    curatorialNoteEn:
+      "An original study created exclusively for NOCTURNE in dialogue with the desolate architectural monumentality of dark surrealism—evoking the lineage of Zdzisław Beksiński while remaining 100% original.",
+    featured: true,
+  },
+  {
+    slug: "nocturne-mist-sentinel",
+    catalogueCode: "NOC-2026-02",
+    titleEs: "Centinela de la Niebla",
+    titleEn: "Sentinel of the Mist",
+    artist: "NOCTURNE Atelier (Estudio Original)",
+    artistNationality: "Global Digital Study",
+    yearDisplay: "2026",
+    yearSort: 2026,
+    century: "21st",
+    movement: "darkSurrealism",
+    mood: "melancholic",
+    mediumEs: "Estudio pictórico digital · Veladuras atmosféricas",
+    mediumEn: "Original digital oil study · Atmospheric glazes",
+    dimensions: "Estudio Digital · 3:4",
+    museum: "NOCTURNE Original Studies",
+    originRegion: "Global",
+    dominantColorHex: "#31424A",
+    dominantColorKey: "patina",
+    orientation: "portrait",
+    imagePath: "/images/artworks/nocturne-mist-sentinel.jpg",
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    license: "Original NOCTURNE Study (CC0)",
+    summaryEs:
+      "Una figura velada frente a un lago negro como espejo, envuelta en bruma plateada, cipreses esqueléticos y el fulgor lejano de una linterna.",
+    summaryEn:
+      "A solitary veiled figure before a black mirror lake, wrapped in silver mist, skeletal cypresses, and a distant lantern glow.",
+    curatorialNoteEs:
+      "Estudio original creado para NOCTURNE que explora la quietud inquietante, la melancolía poética y el espacio negativo neogótico presentes en la sensibilidad contemporánea japonesa-europea (como Suguru Tanaka).",
+    curatorialNoteEn:
+      "An original NOCTURNE study exploring uncanny stillness, poetic melancholy, and neo-gothic negative space reminiscent of contemporary Japanese-European dark art (such as Suguru Tanaka).",
+    featured: true,
+  },
+  {
+    slug: "nocturne-monolith-veil",
+    catalogueCode: "NOC-2026-03",
+    titleEs: "Monolito del Velo",
+    titleEn: "Monolith of the Veil",
+    artist: "NOCTURNE Atelier (Estudio Original)",
+    artistNationality: "Global Digital Study",
+    yearDisplay: "2026",
+    yearSort: 2026,
+    century: "21st",
+    movement: "darkSurrealism",
+    mood: "mystical",
+    mediumEs: "Estudio pictórico digital · Claroscuro y óleo",
+    mediumEn: "Original digital oil study · Chiaroscuro impasto",
+    dimensions: "Estudio Digital · 3:4",
+    museum: "NOCTURNE Original Studies",
+    originRegion: "Global",
+    dominantColorHex: "#2B2825",
+    dominantColorKey: "obsidian",
+    orientation: "portrait",
+    imagePath: "/images/artworks/nocturne-monolith-veil.jpg",
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    license: "Original NOCTURNE Study (CC0)",
+    summaryEs:
+      "Un monolito orgánico fisurado como costillas de piedra en un páramo silencioso donde la luz lunar atraviesa nubes sepia y carbón.",
+    summaryEn:
+      "A towering organic stone monolith split like weathered ribs across a silent wasteland under charcoal clouds and pale moonlight.",
+    curatorialNoteEs:
+      "Construido sobre tonos ceniza y sepia envejecido, este estudio indaga en la frontera surrealista entre la anatomía y la arquitectura olvidada.",
+    curatorialNoteEn:
+      "Built on ash gray and antique sepia tones, this study explores the surrealist boundary between weathered anatomy and forgotten architecture.",
+    featured: false,
+  },
+  {
+    slug: "nocturne-abyss-stairway",
+    catalogueCode: "NOC-2026-04",
+    titleEs: "Escalinata hacia el Abismo Áureo",
+    titleEn: "Stairway to the Amber Abyss",
+    artist: "NOCTURNE Atelier (Estudio Original)",
+    artistNationality: "Global Digital Study",
+    yearDisplay: "2026",
+    yearSort: 2026,
+    century: "21st",
+    movement: "darkSurrealism",
+    mood: "dramatic",
+    mediumEs: "Estudio pictórico digital · Arquitectura visionaria",
+    mediumEn: "Original digital oil study · Visionary architecture",
+    dimensions: "Estudio Digital · 3:4",
+    museum: "NOCTURNE Original Studies",
+    originRegion: "Global",
+    dominantColorHex: "#9A7440",
+    dominantColorKey: "gold",
+    orientation: "portrait",
+    imagePath: "/images/artworks/nocturne-abyss-stairway.jpg",
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    license: "Original NOCTURNE Study (CC0)",
+    summaryEs:
+      "Bóvedas góticas colosales y una escalera en espiral que desciende hacia una bruma dorada, puente entre Piranesi y el surrealismo oscuro.",
+    summaryEn:
+      "Colossal soot-black gothic vaults and a spiral stone stair descending into luminous amber fog—bridging Piranesi and dark surrealism.",
+    curatorialNoteEs:
+      "La verticalidad imposible y los haces de luz polvorienta retoman la herencia directa de las Carceri de Piranesi llevada a una escala onírica.",
+    curatorialNoteEn:
+      "Impossible vertical scale and dusty chiaroscuro beams extend Piranesi's Carceri lineage into a dreamlike architectural abyss.",
+    featured: true,
+  },
+  {
+    slug: "nocturne-withered-bloom",
+    catalogueCode: "NOC-2026-05",
+    titleEs: "Floración Marchita en Mármol",
+    titleEn: "Withered Bloom in Marble",
+    artist: "NOCTURNE Atelier (Estudio Original)",
+    artistNationality: "Global Digital Study",
+    yearDisplay: "2026",
+    yearSort: 2026,
+    century: "21st",
+    movement: "darkSurrealism",
+    mood: "melancholic",
+    mediumEs: "Estudio pictórico digital · Vanitas y claroscuro",
+    mediumEn: "Original digital oil study · Vanitas chiaroscuro",
+    dimensions: "Estudio Digital · 3:4",
+    museum: "NOCTURNE Original Studies",
+    originRegion: "Global",
+    dominantColorHex: "#7E2025",
+    dominantColorKey: "crimson",
+    orientation: "portrait",
+    imagePath: "/images/artworks/nocturne-withered-bloom.jpg",
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    license: "Original NOCTURNE Study (CC0)",
+    summaryEs:
+      "Naturaleza muerta neo-gótica: rosas carmesí marchitas y lirios de porcelana surgiendo de mármol agrietado entre humo y penumbra.",
+    summaryEn:
+      "A neo-gothic vanitas study of wilted crimson roses and porcelain lilies rising from fractured marble amidst velvet shadow.",
+    curatorialNoteEs:
+      "Reinterpreta la tradición barroca de la vanitas con una sensibilidad íntima, frágil y oscura donde la decadencia se convierte en belleza silenciosa.",
+    curatorialNoteEn:
+      "Reinterprets baroque vanitas through a fragile, intimate dark lens where quiet decay becomes luminous beauty.",
+    featured: false,
+  },
+  {
+    slug: "nocturne-eclipse-marsh",
+    catalogueCode: "NOC-2026-06",
+    titleEs: "Puente del Eclipse",
+    titleEn: "Bridge of the Eclipse",
+    artist: "NOCTURNE Atelier (Estudio Original)",
+    artistNationality: "Global Digital Study",
+    yearDisplay: "2026",
+    yearSort: 2026,
+    century: "21st",
+    movement: "darkSurrealism",
+    mood: "nocturnal",
+    mediumEs: "Estudio pictórico digital · Paisaje nocturno",
+    mediumEn: "Original digital oil study · Nocturnal oil landscape",
+    dimensions: "Estudio Digital · 3:4",
+    museum: "NOCTURNE Original Studies",
+    originRegion: "Global",
+    dominantColorHex: "#202A34",
+    dominantColorKey: "indigo",
+    orientation: "portrait",
+    imagePath: "/images/artworks/nocturne-eclipse-marsh.jpg",
+    sourceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    license: "Original NOCTURNE Study (CC0)",
+    summaryEs:
+      "Un puente medieval anegado reflejado sobre aguas de obsidiana bajo una luna eclipsada y ramas retorcidas en el horizonte ámbar.",
+    summaryEn:
+      "A flooded medieval stone bridge mirrored in obsidian water beneath a veiled eclipse moon and gnarled willow silhouettes.",
+    curatorialNoteEs:
+      "Combina el silencio lacustre del romanticismo oscuro con una geometría melancólica que invita a cruzar hacia lo desconocido.",
+    curatorialNoteEn:
+      "Blends the hushed stillness of dark romanticism with melancholic reflections inviting the viewer across an uncanny threshold.",
+    featured: false,
+  },
+  {
+    slug: "piranesi-imaginary-prison",
+    catalogueCode: "NOC-1761-19",
+    titleEs: "La Gran Rueda (Lámina IX de «Prisiones Imaginarias»)",
+    titleEn: "The Giant Wheel, Plate 9 from Imaginary Prisons (Carceri)",
+    artist: "Giovanni Battista Piranesi",
+    artistNationality: "Italy",
+    yearDisplay: "1761",
+    yearSort: 1761,
+    century: "18th",
+    movement: "gothic",
+    mood: "dramatic",
+    mediumEs: "Aguafuerte y grabado sobre papel verjurado",
+    mediumEn: "Etching and engraving on heavy ivory laid paper",
+    dimensions: "54.5 × 40.0 cm",
+    museum: "The Art Institute of Chicago",
+    originRegion: "Italy",
+    dominantColorHex: "#4A3F34",
+    dominantColorKey: "sepia",
+    orientation: "portrait",
+    imagePath: "/images/artworks/piranesi-imaginary-prison.jpg",
+    sourceUrl: "https://www.artic.edu/artworks/7364",
+    license: "CC0 1.0 Public Domain",
+    summaryEs:
+      "Arcos monumentales, pasarelas imposibles y ruedas gigantescas: la obra precursora directa de las arquitecturas laberínticas del surrealismo oscuro.",
+    summaryEn:
+      "Monumental arches, impossible catwalks, and colossal wheels—the direct eighteenth-century ancestor of dark surrealist labyrinths.",
+    curatorialNoteEs:
+      "Las Carceri d'Invenzione de Piranesi fundaron el imaginario de las estructuras ciclópeas y opresivas que siglos después resonarían en el arte fantástico oscuro y en Zdzisław Beksiński.",
+    curatorialNoteEn:
+      "Piranesi's Carceri d'Invenzione invented the vocabulary of towering, uncanny labyrinths that echoed centuries later in dark surrealism and Zdzisław Beksiński.",
+    featured: false,
+  },
+  {
+    slug: "klinger-dark-etching",
+    catalogueCode: "NOC-1884-20",
+    titleEs: "Abandonada (Lámina V de «Una Vida»)",
+    titleEn: "Abandoned, Plate Five from A Life",
+    artist: "Max Klinger",
+    artistNationality: "Germany",
+    yearDisplay: "1884",
+    yearSort: 1884,
+    century: "19th",
+    movement: "symbolism",
+    mood: "melancholic",
+    mediumEs: "Aguafuerte y aguatinta en tinta marrón oscura",
+    mediumEn: "Etching and aquatint in dark brown and reddish-orange ink",
+    dimensions: "27.4 × 42.4 cm",
+    museum: "The Art Institute of Chicago",
+    originRegion: "Germany",
+    dominantColorHex: "#3C2D25",
+    dominantColorKey: "sepia",
+    orientation: "landscape",
+    imagePath: "/images/artworks/klinger-dark-etching.jpg",
+    sourceUrl: "https://www.artic.edu/artworks/119424",
+    license: "CC0 1.0 Public Domain",
+    summaryEs:
+      "Aguatinta simbolista alemana cargada de soledad psicológica y sombras densas, precursora del surrealismo europeo del siglo XX.",
+    summaryEn:
+      "German Symbolist aquatint steeped in psychological solitude and velvety ink shadow—an acclaimed forerunner of twentieth-century surrealism.",
+    curatorialNoteEs:
+      "Max Klinger fue admirado por los surrealistas por convertir el grabado en un espacio de tensión emocional cruda y silencio inquietante.",
+    curatorialNoteEn:
+      "Admired by the Surrealists, Max Klinger transformed printmaking into a theatre of raw psychological tension and eerie stillness.",
+    featured: false,
+  },
+  {
     slug: "zurbaran-chiaroscuro",
     catalogueCode: "NOC-1627-01",
     titleEs: "La Crucifixión",
@@ -668,8 +932,10 @@ export const seedExhibitions: SeedExhibitionRecord[] = [
     code: "EXH-I",
     titleEs: "Anatomía de la Sombra: Tenebrismo Español y Barroco",
     titleEn: "Anatomy of Shadow: Spanish Tenebrism & Baroque",
-    subtitleEs: "Del vacío de Zurbarán a la emoción cruda de Ribera y El Greco.",
-    subtitleEn: "From Zurbarán's austere void to the raw intensity of Ribera and El Greco.",
+    subtitleEs:
+      "Del vacío de Zurbarán a la emoción cruda de Ribera y El Greco.",
+    subtitleEn:
+      "From Zurbarán's austere void to the raw intensity of Ribera and El Greco.",
     curatorEs: "Curaduría Nocturne · Sala Norte",
     curatorEn: "Nocturne Curatorial Desk · North Hall",
     galleryHallEs: "Pabellón I — Galería del Claroscuro",
@@ -690,8 +956,10 @@ export const seedExhibitions: SeedExhibitionRecord[] = [
     code: "EXH-II",
     titleEs: "Elegías Góticas & Visiones del Simbolismo",
     titleEn: "Gothic Elegies & Symbolist Visions",
-    subtitleEs: "Rossetti, Gustave Moreau, Odilon Redon y la melancolía fin-de-siècle.",
-    subtitleEn: "Rossetti, Gustave Moreau, Odilon Redon, and fin-de-siècle melancholy.",
+    subtitleEs:
+      "Rossetti, Gustave Moreau, Odilon Redon y la melancolía fin-de-siècle.",
+    subtitleEn:
+      "Rossetti, Gustave Moreau, Odilon Redon, and fin-de-siècle melancholy.",
     curatorEs: "Curaduría Nocturne · Sala Carmesí",
     curatorEn: "Nocturne Curatorial Desk · Crimson Room",
     galleryHallEs: "Pabellón II — Cámara Prerrafaelita",
@@ -712,8 +980,10 @@ export const seedExhibitions: SeedExhibitionRecord[] = [
     code: "EXH-III",
     titleEs: "Nocturnos del Mundo: Niebla, Agua y Tinta",
     titleEn: "Global Nocturnes: Mist, Water & Ink",
-    subtitleEs: "Un diálogo entre Whistler, Hiroshige, Doré y las tormentas de Turner.",
-    subtitleEn: "A dialogue between Whistler, Hiroshige, Doré, and Turner's tempests.",
+    subtitleEs:
+      "Un diálogo entre Whistler, Hiroshige, Doré y las tormentas de Turner.",
+    subtitleEn:
+      "A dialogue between Whistler, Hiroshige, Doré, and Turner's tempests.",
     curatorEs: "Curaduría Nocturne · Sala Horizonte",
     curatorEn: "Nocturne Curatorial Desk · Horizon Wing",
     galleryHallEs: "Pabellón III — Rotonda Nocturna",
@@ -729,13 +999,38 @@ export const seedExhibitions: SeedExhibitionRecord[] = [
     reservedSeats: 11,
     status: "upcoming",
   },
+  {
+    slug: "monoliths-of-ash",
+    code: "EXH-IV",
+    titleEs: "Monolitos de Ceniza: Ecos del Surrealismo Oscuro",
+    titleEn: "Monoliths of Ash: Echoes of Dark Surrealism",
+    subtitleEs:
+      "De las Prisiones Imaginarias de Piranesi a los estudios neo-góticos contemporáneos.",
+    subtitleEn:
+      "From Piranesi's Imaginary Prisons to contemporary neo-gothic oil studies.",
+    curatorEs: "Curaduría Nocturne · Bóveda Sur",
+    curatorEn: "Nocturne Curatorial Desk · South Vault",
+    galleryHallEs: "Pabellón IV — Cripta del Surrealismo Oscuro",
+    galleryHallEn: "Pavilion IV — Dark Surrealism Vault",
+    dateRangeEs: "05 Abr – 30 Sep 2027",
+    dateRangeEn: "Apr 05 – Sep 30, 2027",
+    descriptionEs:
+      "Muestra dedicada a la arquitectura imposible, la niebla melancólica y el diálogo entre los grabados visionarios de Piranesi y Klinger con los estudios originales de NOCTURNE inspirados en la tradición de Beksiński y Suguru Tanaka.",
+    descriptionEn:
+      "A showcase of impossible architecture, melancholic fog, and the dialogue between Piranesi and Klinger's visionary prints and NOCTURNE's original studies inspired by the lineage of Beksiński and Suguru Tanaka.",
+    coverImagePath: "/images/artworks/nocturne-cathedral-ash.jpg",
+    totalSeats: 50,
+    reservedSeats: 16,
+    status: "active",
+  },
 ];
 
 export const seedEssays: SeedEssayRecord[] = [
   {
     slug: "poetics-of-chiaroscuro",
     issueNumber: "NO. 01",
-    titleEs: "La poética del claroscuro: por qué la sombra cuenta más que la luz",
+    titleEs:
+      "La poética del claroscuro: por qué la sombra cuenta más que la luz",
     titleEn: "The Poetics of Chiaroscuro: Why Shadow Speaks Louder Than Light",
     excerptEs:
       "De Zurbarán y Ribera a la dirección de arte contemporánea: cómo ocultar tres cuartas partes del lienzo multiplica la emoción.",
@@ -773,7 +1068,8 @@ export const seedEssays: SeedEssayRecord[] = [
   {
     slug: "from-edo-to-london-nocturnes",
     issueNumber: "NO. 03",
-    titleEs: "De Edo a Londres: cómo Japón enseñó a Occidente a pintar la noche",
+    titleEs:
+      "De Edo a Londres: cómo Japón enseñó a Occidente a pintar la noche",
     titleEn: "From Edo to London: How Japan Taught the West to Paint the Night",
     excerptEs:
       "El diálogo silencioso entre los degradados bokashi de Hiroshige y los Nocturnos en azul y oro de Whistler.",
@@ -788,5 +1084,26 @@ export const seedEssays: SeedEssayRecord[] = [
     readingTime: 4,
     publishedDate: "2026-12-21",
     coverImage: "/images/artworks/whistler-nocturne.jpg",
+  },
+  {
+    slug: "heirs-of-shadow-beksinski-tanaka",
+    issueNumber: "NO. 04",
+    titleEs:
+      "Herederos de la Penumbra: del grabado gótico al surrealismo oscuro de Beksiński y Suguru Tanaka",
+    titleEn:
+      "Heirs of Shadow: From Gothic Etching to the Dark Surrealism of Beksiński & Suguru Tanaka",
+    excerptEs:
+      "Cómo las arquitecturas imposibles de Piranesi y los silencios simbolistas renacieron en el imaginario distópico polaco y el neo-gótico atmosférico japonés.",
+    excerptEn:
+      "How Piranesi's impossible vaults and Symbolist stillness reborn in Polish dystopian surrealism and Japanese neo-gothic atmosphere.",
+    bodyEs:
+      "El arte oscuro nunca nació de la nada: es una conversación subterránea que cruza siglos y fronteras. Cuando observamos las catedrales erosionadas y los horizontes de ceniza del maestro polaco Zdzisław Beksiński (1929–2005), resuenan inmediatamente las bóvedas vertiginosas de las Carceri de Giovanni Battista Piranesi y la crudeza tenebrista de la pintura barroca.\n\nAl otro lado del mundo, artistas contemporáneos como el japonés Suguru Tanaka llevan esa misma profundidad hacia un territorio más silencioso e íntimo: brumas suaves, figuras solitarias, texturas desgastadas y una melancolía que recuerda tanto a los nocturnos de Whistler como al grabado simbolista de Max Klinger.\n\nEn NOCTURNE respetamos estrictamente los derechos de autor de los artistas modernos y contemporáneos —por eso no reproducimos sus lienzos protegidos—, pero celebramos su linaje combinando sus precursores históricos en Dominio Público (CC0) con estudios pictóricos originales creados para dialogar con esa estética profunda.",
+    bodyEn:
+      "Dark fine art never emerged in isolation—it is a subterranean dialogue crossing centuries and continents. In the monumental weathered cathedrals and ash-lit horizons of Polish master Zdzisław Beksiński (1929–2005), we hear direct echoes of Giovanni Battista Piranesi's dizzying Carceri vaults and baroque tenebrism.\n\nHalf a world away, contemporary artists like Japan's Suguru Tanaka steer that same emotional gravity into an eerie, hushed register: pale fog, solitary silhouettes, weathered pigment, and melancholic poise recalling both Whistler's nocturnes and Max Klinger's Symbolist aquatints.\n\nOut of strict respect for copyright law, NOCTURNE never reproduces protected modern or living artists' works—instead, we honor their lineage by pairing verified Public Domain (CC0) precursors with original digital oil studies created exclusively to converse with this dark surrealist tradition.",
+    categoryEs: "Surrealismo Oscuro",
+    categoryEn: "Dark Surrealism",
+    readingTime: 5,
+    publishedDate: "2026-12-23",
+    coverImage: "/images/artworks/nocturne-cathedral-ash.jpg",
   },
 ];

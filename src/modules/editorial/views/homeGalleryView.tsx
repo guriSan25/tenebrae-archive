@@ -18,12 +18,12 @@ interface HomeGalleryViewProps {
 }
 
 const movementTiles = [
-  { key: "chiaroscuro", years: "1570 – 1665", color: "#8F2222" },
+  { key: "darkSurrealism", years: "Ecos · Neo-Gótico", color: "#A82E31" },
+  { key: "chiaroscuro", years: "1570 – 1665", color: "#6E2323" },
   { key: "gothic", years: "1760 – 1885", color: "#5C4D3E" },
   { key: "symbolism", years: "1870 – 1910", color: "#B08B4F" },
   { key: "romanticism", years: "1785 – 1875", color: "#3A5244" },
   { key: "nocturne", years: "1835 – 1895", color: "#273C4D" },
-  { key: "decadent", years: "1890 – 1905", color: "#1E1916" },
 ] as const;
 
 export function HomeGalleryView({

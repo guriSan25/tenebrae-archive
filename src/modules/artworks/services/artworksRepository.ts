@@ -87,7 +87,7 @@ function querySeedFallback(params: ArtworkQueryParams) {
       break;
     case "featured":
     default:
-      rows.sort((a, b) => Number(b.featured) - Number(a.featured) || a.yearSort - b.yearSort);
+      rows.sort((a, b) => Number(b.featured) - Number(a.featured));
       break;
   }
 
@@ -248,7 +248,7 @@ export async function getFeaturedArtworks(locale: Locale): Promise<ArtworkDto[]>
 
 export function getArtworkFacets(): ArtworkFacets {
   const movements = Array.from(new Set(seedArtworks.map((a) => a.movement)));
-  const centuries = ["16th", "17th", "18th", "19th", "20th"];
+  const centuries = ["16th", "17th", "18th", "19th", "20th", "21st"];
   const moods = Array.from(new Set(seedArtworks.map((a) => a.mood)));
   const colorMap = new Map<string, string>();
   for (const item of seedArtworks) {
