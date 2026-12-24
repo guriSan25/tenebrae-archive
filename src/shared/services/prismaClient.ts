@@ -30,7 +30,7 @@ export async function isDatabaseReachable(): Promise<boolean> {
     await Promise.race([
       prisma.$queryRaw`SELECT 1`,
       new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("DB_PROBE_TIMEOUT")), 600),
+        setTimeout(() => reject(new Error("DB_PROBE_TIMEOUT")), 2500),
       ),
     ]);
     globalForPrisma.dbCheckCache = { ok: true, expiresAt: now + 30_000 };

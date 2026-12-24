@@ -4,7 +4,7 @@ import { seedArtworks, seedEssays, seedExhibitions } from "./seedData";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding NOCTURNE PostgreSQL archive...");
+  console.log("Seeding TENEBRAE PostgreSQL archive...");
 
   for (const artwork of seedArtworks) {
     await prisma.artwork.upsert({
