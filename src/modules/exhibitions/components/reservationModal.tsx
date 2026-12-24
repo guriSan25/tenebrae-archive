@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, X } from "lucide-react";
+import { Check, Minus, Plus, X } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
 import { useToastStore } from "@/shared/store/useToastStore";
@@ -17,6 +17,17 @@ interface ReservationModalProps {
   dict: Dictionary["exhibitions"];
   onBooked: (exhibitionSlug: string, guests: number) => void;
 }
+
+const timeSlots: Array<{
+  value: "11:00" | "14:00" | "17:00" | "19:30";
+  labelEs: string;
+  labelEn: string;
+}> = [
+  { value: "11:00", labelEs: "Mañana", labelEn: "Morning" },
+  { value: "14:00", labelEs: "Tarde", labelEn: "Afternoon" },
+  { value: "17:00", labelEs: "Crepúsculo", labelEn: "Dusk" },
+  { value: "19:30", labelEs: "Velada", labelEn: "Nocturne" },
+];
 
 export function ReservationModal({
   locale,
@@ -37,6 +48,8 @@ export function ReservationModal({
   const [acceptPrivacy, setAcceptPrivacy] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const isEs = locale === "es";
 
   useEffect(() => {
     if (!activeExhibition) return;
@@ -146,7 +159,7 @@ export function ReservationModal({
               </button>
             </header>
 
-            <div className="flex-1 overflow-y-auto px-7 py-9 sm:px-10 sm:py-11">
+            <div className="flex-1 overflow-y-auto px-7 py-9 sm:px-10 sm:py-10">
               {issuedTicket ? (
                 <VintageTicketPass
                   ticket={issuedTicket}
@@ -170,7 +183,8 @@ export function ReservationModal({
                     </p>
                   )}
 
-                  <div className="space-y-6 pt-2">
+                  <div className="space-y-6 pt-1">
+                    {/* Visitor Name & Email */}
                     <div>
                       <label className="block font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
                         {dict.visitorName}
@@ -200,7 +214,50 @@ export function ReservationModal({
                       />
                     </div>
 
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+                    {/* Bespoke Tactile Time-Slot Tiles (Zero Native Select Dropdown!) */}
+                    <div>
+                      <span className="block font-mono text-[10px] uppercase tracking-[0.24em] text-muted">
+                        {dict.timeSlot}
+                      </span>
+                      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                        {timeSlots.map((slot) => {
+                          const active = timeSlot === slot.value;
+                          return (
+                            <button
+                              key={slot.value}
+                              type="button"
+                              onClick={() => setTimeSlot(slot.value)}
+                              className={`relative flex cursor-pointer flex-col items-start px-3.5 py-3 text-left transition-colors focus:outline-none ${
+                                active
+                                  ? "text-foreground"
+                                  : "bg-surface/55 text-muted hover:bg-surface-elevated/60 hover:text-foreground"
+                              }`}
+                            >
+                              {active && (
+                                <motion.span
+                                  layoutId="booking-time-slot"
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 340,
+                                    damping: 32,
+                                  }}
+                                  className="absolute inset-0 border border-gold/70 bg-gold/10"
+                                />
+                              )}
+                              <span className="relative z-10 font-mono text-xs tracking-[0.14em]">
+                                {slot.value}
+                              </span>
+                              <span className="relative z-10 mt-0.5 font-display text-xs italic text-gold/85">
+                                {isEs ? slot.labelEs : slot.labelEn}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Date + Sculptural Guest Stepper */}
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <div>
                         <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                           {dict.visitDate}
@@ -210,69 +267,60 @@ export function ReservationModal({
                           required
                           value={visitDate}
                           onChange={(e) => setVisitDate(e.target.value)}
-                          className="mt-2 h-11 w-full border-b border-border/80 bg-transparent font-mono text-xs text-foreground transition-colors focus:border-gold focus:outline-none"
+                          className="mt-2.5 h-11 w-full border-b border-border/80 bg-transparent font-mono text-xs tracking-[0.12em] text-foreground transition-colors focus:border-gold focus:outline-none"
                         />
                       </div>
 
-                      <div className="relative">
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-                          {dict.timeSlot}
-                        </label>
-                        <select
-                          value={timeSlot}
-                          onChange={(e) =>
-                            setTimeSlot(
-                              e.target.value as
-                                | "11:00"
-                                | "14:00"
-                                | "17:00"
-                                | "19:30",
-                            )
-                          }
-                          className="mt-2 h-11 w-full cursor-pointer appearance-none border-b border-border/80 bg-transparent pr-6 font-mono text-xs text-foreground transition-colors focus:border-gold focus:outline-none [&>option]:bg-background"
-                        >
-                          <option value="11:00">11:00</option>
-                          <option value="14:00">14:00</option>
-                          <option value="17:00">17:00</option>
-                          <option value="19:30">19:30</option>
-                        </select>
-                        <ChevronDown
-                          className="pointer-events-none absolute bottom-3.5 right-0 h-3.5 w-3.5 text-muted"
-                          aria-hidden="true"
-                        />
-                      </div>
-
-                      <div className="relative">
-                        <label className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+                      <div>
+                        <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
                           {dict.guests}
-                        </label>
-                        <select
-                          value={guests}
-                          onChange={(e) => setGuests(Number(e.target.value))}
-                          className="mt-2 h-11 w-full cursor-pointer appearance-none border-b border-border/80 bg-transparent pr-6 font-mono text-xs text-foreground transition-colors focus:border-gold focus:outline-none [&>option]:bg-background"
-                        >
-                          {[1, 2, 3, 4].map((n) => (
-                            <option key={n} value={n}>
-                              {n}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          className="pointer-events-none absolute bottom-3.5 right-0 h-3.5 w-3.5 text-muted"
-                          aria-hidden="true"
-                        />
+                        </span>
+                        <div className="mt-2.5 flex h-11 items-center justify-between border-b border-border/80">
+                          <button
+                            type="button"
+                            onClick={() => setGuests((g) => Math.max(1, g - 1))}
+                            disabled={guests <= 1}
+                            aria-label="Decrease guests"
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-muted transition-colors hover:text-gold disabled:cursor-not-allowed disabled:opacity-30"
+                          >
+                            <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+
+                          <span className="font-display text-2xl font-normal text-foreground">
+                            0{guests}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() => setGuests((g) => Math.min(4, g + 1))}
+                            disabled={guests >= 4}
+                            aria-label="Increase guests"
+                            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center text-muted transition-colors hover:text-gold disabled:cursor-not-allowed disabled:opacity-30"
+                          >
+                            <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  <label className="flex cursor-pointer items-start gap-3 pt-2 text-xs leading-relaxed text-muted">
-                    <input
-                      type="checkbox"
-                      checked={acceptPrivacy}
-                      onChange={(e) => setAcceptPrivacy(e.target.checked)}
-                      required
-                      className="mt-0.5 h-4 w-4 accent-gold"
-                    />
+                  {/* Bespoke Gold Checkbox */}
+                  <label className="flex cursor-pointer items-start gap-3.5 pt-2 text-xs leading-relaxed text-muted">
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={acceptPrivacy}
+                      onClick={() => setAcceptPrivacy((prev) => !prev)}
+                      className={`mt-0.5 inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center border transition-colors ${
+                        acceptPrivacy
+                          ? "border-gold bg-gold text-obsidian"
+                          : "border-border bg-transparent hover:border-gold/70"
+                      }`}
+                    >
+                      {acceptPrivacy && (
+                        <Check className="h-3 w-3" aria-hidden="true" />
+                      )}
+                    </button>
                     <span>
                       {dict.privacyAcceptPrefix}
                       <Link

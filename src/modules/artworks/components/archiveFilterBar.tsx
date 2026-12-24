@@ -1,9 +1,10 @@
 "use client";
 
+import { RotateCcw, Search } from "lucide-react";
 import { motion } from "framer-motion";
-import { ChevronDown, RotateCcw, Search } from "lucide-react";
 import type { Locale } from "@/shared/i18n/config";
 import type { Dictionary } from "@/shared/i18n/dictionaries";
+import { EditorialSelect } from "@/shared/components/editorialSelect";
 import type { ArtworkFacets, ArtworkSort } from "../model/artworkTypes";
 import { useArtworksFilterStore } from "../store/useArtworksFilterStore";
 import { formatCenturyLabel } from "../utils/artworkFormatters";
@@ -40,9 +41,32 @@ export function ArchiveFilterBar({
     setSort,
   } = useArtworksFilterStore();
 
+  const movementOptions = [
+    { value: "all", label: dict.allMovements },
+    ...facets.movements.map((mov) => ({
+      value: mov,
+      label: dict.movements[mov] ?? mov,
+    })),
+  ];
+
+  const centuryOptions = [
+    { value: "all", label: dict.allCenturies },
+    ...facets.centuries.map((c) => ({
+      value: c,
+      label: formatCenturyLabel(c, locale),
+    })),
+  ];
+
+  const sortOptions = [
+    { value: "featured", label: dict.sortOptions.featured },
+    { value: "oldest", label: dict.sortOptions.oldest },
+    { value: "newest", label: dict.sortOptions.newest },
+    { value: "title", label: dict.sortOptions.title },
+  ];
+
   return (
     <div className="space-y-5">
-      {/* Unified Floating Editorial Bar — Zero Stacked Lines */}
+      {/* Unified Floating Editorial Bar — Bespoke Obsidian Dropdowns */}
       <div className="grid items-center gap-3 bg-surface/80 p-3 sm:p-3.5 lg:grid-cols-12 lg:gap-0">
         {/* Search Input */}
         <div className="relative lg:col-span-5 lg:pr-4">
@@ -60,63 +84,32 @@ export function ArchiveFilterBar({
           />
         </div>
 
-        {/* Clean Borderless Custom-Chevron Selectors */}
+        {/* Bespoke Animated Dropdowns (Zero Native Blue Select Menus) */}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:col-span-7 lg:divide-x lg:divide-border/50">
-          <div className="relative lg:px-3">
-            <select
+          <div className="lg:px-2">
+            <EditorialSelect
               value={movement}
-              onChange={(e) => setMovement(e.target.value)}
-              aria-label={dict.movementLabel}
-              className="h-10 w-full cursor-pointer appearance-none bg-transparent pl-2.5 pr-7 font-mono text-[10.5px] uppercase tracking-[0.16em] text-foreground/90 transition-colors hover:text-gold focus:outline-none [&>option]:bg-background [&>option]:text-foreground"
-            >
-              <option value="all">{dict.allMovements}</option>
-              {facets.movements.map((mov) => (
-                <option key={mov} value={mov}>
-                  {dict.movements[mov] ?? mov}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted lg:right-4"
-              aria-hidden="true"
+              onChange={setMovement}
+              options={movementOptions}
+              ariaLabel={dict.movementLabel}
             />
           </div>
 
-          <div className="relative lg:px-3">
-            <select
+          <div className="lg:px-2">
+            <EditorialSelect
               value={century}
-              onChange={(e) => setCentury(e.target.value)}
-              aria-label={dict.dateLabel}
-              className="h-10 w-full cursor-pointer appearance-none bg-transparent pl-2.5 pr-7 font-mono text-[10.5px] uppercase tracking-[0.16em] text-foreground/90 transition-colors hover:text-gold focus:outline-none [&>option]:bg-background [&>option]:text-foreground"
-            >
-              <option value="all">{dict.allCenturies}</option>
-              {facets.centuries.map((c) => (
-                <option key={c} value={c}>
-                  {formatCenturyLabel(c, locale)}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted lg:right-4"
-              aria-hidden="true"
+              onChange={setCentury}
+              options={centuryOptions}
+              ariaLabel={dict.dateLabel}
             />
           </div>
 
-          <div className="relative lg:pl-3">
-            <select
+          <div className="lg:pl-2">
+            <EditorialSelect
               value={sort}
-              onChange={(e) => setSort(e.target.value as ArtworkSort)}
-              aria-label={dict.sortLabel}
-              className="h-10 w-full cursor-pointer appearance-none bg-transparent pl-2.5 pr-7 font-mono text-[10.5px] uppercase tracking-[0.16em] text-foreground/90 transition-colors hover:text-gold focus:outline-none [&>option]:bg-background [&>option]:text-foreground"
-            >
-              <option value="featured">{dict.sortOptions.featured}</option>
-              <option value="oldest">{dict.sortOptions.oldest}</option>
-              <option value="newest">{dict.sortOptions.newest}</option>
-              <option value="title">{dict.sortOptions.title}</option>
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted"
-              aria-hidden="true"
+              onChange={(val) => setSort(val as ArtworkSort)}
+              options={sortOptions}
+              ariaLabel={dict.sortLabel}
             />
           </div>
         </div>
@@ -165,7 +158,6 @@ export function ArchiveFilterBar({
         </div>
 
         <div className="flex flex-wrap items-center gap-5">
-          {/* Pigment Swatches */}
           <div className="flex items-center gap-2.5">
             {facets.colors.map((swatch) => {
               const active = color === swatch.key;
