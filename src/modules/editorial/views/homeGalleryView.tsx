@@ -187,14 +187,14 @@ export function HomeGalleryView({
           <div className="flex justify-center lg:col-span-7">
             <motion.div
               style={prefersReducedMotion ? undefined : { y: museY }}
-              className="relative h-[460px] w-full max-w-[400px] sm:h-[560px]"
+              className="relative h-[460px] w-full max-w-[440px] sm:h-[580px]"
             >
               <Image
-                src="/images/sculptures/muse-legacy.png"
-                alt="TENEBRAE Musa Velada con Orbe Lunar"
+                src="/images/sculptures/angel-hero.png"
+                alt="TENEBRAE Escultura Gótica Alada"
                 fill
                 unoptimized
-                sizes="(max-width: 768px) 90vw, 400px"
+                sizes="(max-width: 768px) 90vw, 440px"
                 className="statue-mask-vertical object-contain drop-shadow-[0_28px_64px_rgba(0,0,0,0.88)]"
               />
             </motion.div>
