@@ -9,5 +9,6 @@ export { MotionReveal } from "./motionReveal";
 export { Navbar } from "./navbar";
 export { PaginationControls } from "./paginationControls";
 export { PenumbraCanvas } from "./penumbraCanvas";
+export { SanctuaryStateBackdrop } from "./sanctuaryStateBackdrop";
 export { ThemeProvider } from "./themeProvider";
 export { ToastViewport } from "./toastViewport";
